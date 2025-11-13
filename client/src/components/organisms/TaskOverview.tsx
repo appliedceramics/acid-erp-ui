@@ -1,3 +1,4 @@
+import { useState } from "react";
 import TaskCard from "../molecules/TaskCard";
 import { Button } from "@/components/ui/button";
 import { ChevronDown, Filter } from "lucide-react";
@@ -30,10 +31,26 @@ const defaultTasks: Task[] = [
 ];
 
 export default function TaskOverview({ tasks = defaultTasks }: TaskOverviewProps) {
+  const [isExpanded, setIsExpanded] = useState(true);
+
   return (
     <section className="space-y-3" data-testid="section-task-overview">
       <div className="flex items-center justify-between gap-4 flex-wrap">
         <div className="flex items-center gap-2">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setIsExpanded(!isExpanded)}
+            aria-label={isExpanded ? "Collapse tasks section" : "Expand tasks section"}
+            aria-expanded={isExpanded}
+            data-testid="button-toggle-tasks"
+          >
+            <ChevronDown
+              className={`h-4 w-4 transition-transform ${
+                isExpanded ? "rotate-180" : ""
+              }`}
+            />
+          </Button>
           <h2 className="text-lg font-bold">My Tasks</h2>
           <div className="flex items-center gap-1.5">
             <StatusBadge status="new" />
@@ -61,19 +78,21 @@ export default function TaskOverview({ tasks = defaultTasks }: TaskOverviewProps
         </div>
       </div>
       
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3" data-testid="container-tasks-grid">
-        {tasks.map((task) => (
-          <TaskCard
-            key={task.id}
-            title={task.title}
-            taskId={task.taskId}
-            status={task.status}
-            dueDate={task.dueDate}
-            category={task.category}
-            onViewClick={() => console.log(`View task ${task.id}`)}
-          />
-        ))}
-      </div>
+      {isExpanded && (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3" data-testid="container-tasks-grid">
+          {tasks.map((task) => (
+            <TaskCard
+              key={task.id}
+              title={task.title}
+              taskId={task.taskId}
+              status={task.status}
+              dueDate={task.dueDate}
+              category={task.category}
+              onViewClick={() => console.log(`View task ${task.id}`)}
+            />
+          ))}
+        </div>
+      )}
     </section>
   );
 }
