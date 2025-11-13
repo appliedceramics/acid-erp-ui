@@ -57,8 +57,8 @@ function StatCard({ label, value, trend, iconName, iconColor, gradientColor }: S
               <p className="text-xs text-muted-foreground mt-1">{trend}</p>
             )}
           </div>
-          <div>
-            <Icon className={`h-8 w-8 ${iconColorClass}`} />
+          <div className="opacity-40">
+            <Icon className={`h-10 w-10 ${iconColorClass}`} />
           </div>
         </div>
       </CardContent>
