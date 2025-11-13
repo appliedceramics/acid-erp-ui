@@ -27,7 +27,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.patch("/api/quick-stats/:id", async (req, res) => {
     try {
       const { id } = req.params;
-      const stat = await storage.updateQuickStat(id, req.body);
+      const updateSchema = insertQuickStatSchema.partial();
+      const parsed = updateSchema.parse(req.body);
+      const stat = await storage.updateQuickStat(id, parsed);
       if (!stat) {
         return res.status(404).json({ message: "Quick stat not found" });
       }

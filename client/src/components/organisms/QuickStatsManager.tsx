@@ -173,8 +173,11 @@ export default function QuickStatsManager({ open, onOpenChange, stats, onUpdate 
                       <Label>Value</Label>
                       <Input
                         type="number"
-                        value={formData.value}
-                        onChange={(e) => setFormData({ ...formData, value: parseInt(e.target.value) })}
+                        value={formData.value ?? 0}
+                        onChange={(e) => {
+                          const val = e.target.value === '' ? 0 : parseInt(e.target.value);
+                          setFormData({ ...formData, value: isNaN(val) ? 0 : val });
+                        }}
                         data-testid="input-stat-value"
                       />
                     </div>
@@ -304,38 +307,45 @@ export default function QuickStatsManager({ open, onOpenChange, stats, onUpdate 
           ))}
 
           {isAdding && (
-            <Card className="p-4">
+            <Card className="p-4 border-2 border-primary">
+              <h3 className="font-semibold mb-3">Add New Quick Stat</h3>
               <div className="space-y-3">
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <Label>Label</Label>
+                    <Label>Label *</Label>
                     <Input
                       value={formData.label}
                       onChange={(e) => setFormData({ ...formData, label: e.target.value })}
+                      placeholder="e.g. Weekly Goals"
                       data-testid="input-new-stat-label"
                     />
                   </div>
                   <div>
-                    <Label>Value</Label>
+                    <Label>Value *</Label>
                     <Input
                       type="number"
-                      value={formData.value}
-                      onChange={(e) => setFormData({ ...formData, value: parseInt(e.target.value) })}
+                      value={formData.value ?? 0}
+                      onChange={(e) => {
+                        const val = e.target.value === '' ? 0 : parseInt(e.target.value);
+                        setFormData({ ...formData, value: isNaN(val) ? 0 : val });
+                      }}
+                      placeholder="0"
                       data-testid="input-new-stat-value"
                     />
                   </div>
                 </div>
                 <div>
-                  <Label>Trend (optional)</Label>
+                  <Label>Trend</Label>
                   <Input
                     value={formData.trend || ""}
                     onChange={(e) => setFormData({ ...formData, trend: e.target.value })}
+                    placeholder="e.g. +5 this week (optional)"
                     data-testid="input-new-stat-trend"
                   />
                 </div>
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <div>
-                    <Label>Icon</Label>
+                    <Label>Icon *</Label>
                     <Select
                       value={formData.iconName}
                       onValueChange={(value) => setFormData({ ...formData, iconName: value })}
@@ -353,7 +363,7 @@ export default function QuickStatsManager({ open, onOpenChange, stats, onUpdate 
                     </Select>
                   </div>
                   <div>
-                    <Label>Icon Color</Label>
+                    <Label>Icon Color *</Label>
                     <Select
                       value={formData.iconColor}
                       onValueChange={(value) => setFormData({ ...formData, iconColor: value })}
@@ -371,7 +381,7 @@ export default function QuickStatsManager({ open, onOpenChange, stats, onUpdate 
                     </Select>
                   </div>
                   <div>
-                    <Label>Gradient</Label>
+                    <Label>Gradient *</Label>
                     <Select
                       value={formData.gradientColor}
                       onValueChange={(value) => setFormData({ ...formData, gradientColor: value })}
@@ -389,14 +399,19 @@ export default function QuickStatsManager({ open, onOpenChange, stats, onUpdate 
                     </Select>
                   </div>
                 </div>
-                <div className="flex gap-2 justify-end">
+                <div className="flex gap-2 justify-end pt-2 border-t">
                   <Button variant="outline" size="sm" onClick={cancelEdit} data-testid="button-cancel-new">
                     <X className="h-4 w-4 mr-1" />
                     Cancel
                   </Button>
-                  <Button size="sm" onClick={handleSave} data-testid="button-save-new">
+                  <Button 
+                    size="sm" 
+                    onClick={handleSave} 
+                    data-testid="button-save-new"
+                    disabled={!formData.label || formData.value === undefined}
+                  >
                     <Save className="h-4 w-4 mr-1" />
-                    Save
+                    Save New Stat
                   </Button>
                 </div>
               </div>

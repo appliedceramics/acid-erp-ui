@@ -16,19 +16,33 @@ interface StatCardProps {
   gradientColor: string;
 }
 
+const colorClassMap: Record<string, string> = {
+  primary: "bg-primary/10 text-primary",
+  success: "bg-success/10 text-success",
+  warning: "bg-warning/10 text-warning",
+  info: "bg-info/10 text-info",
+  destructive: "bg-destructive/10 text-destructive"
+};
+
+const gradientColorMap: Record<string, string> = {
+  primary: "hsl(var(--primary) / 0.08)",
+  success: "hsl(var(--success) / 0.08)",
+  warning: "hsl(var(--warning) / 0.08)",
+  info: "hsl(var(--info) / 0.08)",
+  destructive: "hsl(var(--destructive) / 0.08)"
+};
+
 function StatCard({ label, value, trend, iconName, iconColor, gradientColor }: StatCardProps) {
   const Icon = (LucideIcons as any)[iconName] || LucideIcons.HelpCircle;
   
-  const getGradient = () => {
-    return `linear-gradient(to bottom right, var(--card), var(--card), hsl(var(--${gradientColor}) / 0.08))`;
+  const gradientStyle = {
+    backgroundImage: `linear-gradient(to bottom right, var(--card), var(--card), ${gradientColorMap[gradientColor] || gradientColorMap.primary})`
   };
 
-  const getIconColorClass = () => {
-    return `bg-${iconColor}/10 text-${iconColor}`;
-  };
+  const iconColorClass = colorClassMap[iconColor] || colorClassMap.primary;
 
   return (
-    <Card className="hover-elevate transition-all" style={{ backgroundImage: getGradient() }}>
+    <Card className="hover-elevate transition-all" style={gradientStyle}>
       <CardContent className="p-4">
         <div className="flex items-center justify-between gap-3">
           <div className="flex-1">
@@ -38,7 +52,7 @@ function StatCard({ label, value, trend, iconName, iconColor, gradientColor }: S
               <p className="text-xs text-muted-foreground mt-1">{trend}</p>
             )}
           </div>
-          <div className={`p-3 rounded-md ${getIconColorClass()}`}>
+          <div className={`p-3 rounded-md ${iconColorClass}`}>
             <Icon className="h-5 w-5" />
           </div>
         </div>
