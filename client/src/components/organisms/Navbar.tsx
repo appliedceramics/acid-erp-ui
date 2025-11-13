@@ -97,6 +97,19 @@ export default function Navbar() {
                     </div>
                     <span>ACID HR</span>
                   </DropdownMenuItem>
+                  <DropdownMenuItem className="px-3 py-2 rounded-lg hover-elevate active-elevate-2 flex items-center gap-2" data-testid="menu-gastro">
+                    <div className="relative h-10 w-10 shrink-0 rounded-md border border-primary/35 overflow-hidden shadow-sm bg-gradient-to-br from-orange-500 to-orange-600 dark:from-orange-600 dark:to-orange-700">
+                      <div className="absolute inset-0 flex items-center justify-center opacity-20">
+                        <ChefHat className="h-8 w-8 text-white" />
+                      </div>
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="h-6 w-6 rounded-full bg-background/85 dark:bg-card/80 border border-border/70 flex items-center justify-center">
+                          <Server className="h-5 w-5 text-info" />
+                        </div>
+                      </div>
+                    </div>
+                    <span>Gastro</span>
+                  </DropdownMenuItem>
                 </div>
 
                 <DropdownMenuSeparator />
@@ -106,12 +119,6 @@ export default function Navbar() {
                   <DropdownMenuLabel className="text-xs text-muted-foreground px-2">
                     Applications
                   </DropdownMenuLabel>
-                  <DropdownMenuItem className="px-3 py-2 rounded-lg hover-elevate active-elevate-2 flex items-center gap-3" data-testid="menu-gastro">
-                    <div className="h-6 w-6 shrink-0 flex items-center justify-center">
-                      <ChefHat className="h-5 w-5 text-orange-500 dark:text-orange-400" />
-                    </div>
-                    <span>GASTRO</span>
-                  </DropdownMenuItem>
                   <DropdownMenuItem className="px-3 py-2 rounded-lg hover-elevate active-elevate-2 flex items-center gap-3 group" data-testid="menu-gepard">
                     <div className="h-6 w-6 shrink-0 flex items-center justify-center">
                       <img
