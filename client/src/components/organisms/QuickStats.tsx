@@ -47,8 +47,8 @@ function StatCard({ label, value, trend, iconName, iconColor, gradientColor }: S
                          'text-primary';
 
   return (
-    <Card className="hover-elevate transition-all" style={gradientStyle}>
-      <CardContent className="p-4">
+    <Card className="hover-elevate transition-all bg-transparent" style={gradientStyle}>
+      <CardContent className="p-4 bg-transparent">
         <div className="flex items-center justify-between gap-3">
           <div className="flex-1">
             <p className="text-xs text-muted-foreground mb-1">{label}</p>
