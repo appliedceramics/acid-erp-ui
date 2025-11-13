@@ -1,8 +1,7 @@
 import { useState } from "react";
 import TaskCard from "../molecules/TaskCard";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { ChevronDown, Filter } from "lucide-react";
+import { ChevronDown, Plus } from "lucide-react";
 import StatusBadge, { type StatusType } from "../atoms/StatusBadge";
 
 interface Task {
@@ -36,7 +35,6 @@ export default function TaskOverview({ tasks = defaultTasks }: TaskOverviewProps
   const [visibleStatuses, setVisibleStatuses] = useState<Set<StatusType>>(
     new Set<StatusType>(["new", "in-process", "complete"])
   );
-  const [showFilterMenu, setShowFilterMenu] = useState(false);
 
   const toggleStatus = (status: StatusType) => {
     const newStatuses = new Set(visibleStatuses);
@@ -46,14 +44,6 @@ export default function TaskOverview({ tasks = defaultTasks }: TaskOverviewProps
       newStatuses.add(status);
     }
     setVisibleStatuses(newStatuses);
-  };
-
-  const toggleAll = () => {
-    if (visibleStatuses.size === 3) {
-      setVisibleStatuses(new Set());
-    } else {
-      setVisibleStatuses(new Set<StatusType>(["new", "in-process", "complete"]));
-    }
   };
 
   const filteredTasks = tasks.filter(task => visibleStatuses.has(task.status));
@@ -113,13 +103,11 @@ export default function TaskOverview({ tasks = defaultTasks }: TaskOverviewProps
         
         <div className="flex items-center gap-2">
           <Button 
-            variant="outline" 
             size="sm"
-            onClick={() => setShowFilterMenu(!showFilterMenu)}
-            data-testid="button-filter-tasks"
+            data-testid="button-new-task"
           >
-            <Filter className="h-3.5 w-3.5 mr-1.5" />
-            Filter
+            <Plus className="h-4 w-4 mr-1.5" />
+            New Task
           </Button>
           <Button 
             variant="outline" 
@@ -130,39 +118,6 @@ export default function TaskOverview({ tasks = defaultTasks }: TaskOverviewProps
           </Button>
         </div>
       </div>
-
-      {showFilterMenu && (
-        <Card className="p-3">
-          <div className="flex items-center justify-between">
-            <span className="text-sm font-medium">Status Filters:</span>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={toggleAll}
-              data-testid="button-toggle-all-statuses"
-            >
-              {visibleStatuses.size === 3 ? "Hide All" : "Show All"}
-            </Button>
-          </div>
-          <div className="flex flex-wrap gap-2 mt-2">
-            {(["new", "in-process", "complete"] as StatusType[]).map((status) => (
-              <label
-                key={status}
-                className="flex items-center gap-2 cursor-pointer"
-                data-testid={`label-status-${status}`}
-              >
-                <input
-                  type="checkbox"
-                  checked={visibleStatuses.has(status)}
-                  onChange={() => toggleStatus(status)}
-                  className="h-4 w-4 rounded border-gray-300"
-                />
-                <StatusBadge status={status} />
-              </label>
-            ))}
-          </div>
-        </Card>
-      )}
       
       {isExpanded && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3" data-testid="container-tasks-grid">
