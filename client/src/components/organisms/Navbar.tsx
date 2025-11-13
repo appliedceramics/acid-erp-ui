@@ -75,20 +75,24 @@ export default function Navbar() {
                   <DropdownMenuLabel className="text-xs text-muted-foreground px-2">
                     Servers
                   </DropdownMenuLabel>
-                  <DropdownMenuItem className="px-3 py-2 rounded-lg hover-elevate active-elevate-2 flex items-center gap-3" data-testid="menu-acid-usa">
-                    <div className="relative w-12 h-8 shrink-0 rounded border border-primary/30 overflow-hidden shadow-sm">
-                      <US className="h-full w-full object-cover" />
-                      <div className="absolute top-0.5 left-0.5 h-[18px] w-[18px] rounded-sm bg-background/90 dark:bg-card/90 border border-border flex items-center justify-center">
-                        <Server className="h-3.5 w-3.5 text-info" />
+                  <DropdownMenuItem className="px-3 py-2 rounded-lg hover-elevate active-elevate-2 flex items-center gap-2" data-testid="menu-acid-usa">
+                    <div className="relative h-10 w-10 shrink-0 rounded-md border border-primary/35 overflow-hidden shadow-sm">
+                      <US className="h-full w-full object-cover" style={{ objectFit: 'cover' }} />
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="h-6 w-6 rounded-full bg-background/85 dark:bg-card/80 border border-border/70 flex items-center justify-center">
+                          <Server className="h-5 w-5 text-info" />
+                        </div>
                       </div>
                     </div>
                     <span>ACID USA</span>
                   </DropdownMenuItem>
-                  <DropdownMenuItem className="px-3 py-2 rounded-lg hover-elevate active-elevate-2 flex items-center gap-3" data-testid="menu-acid-hr">
-                    <div className="relative w-12 h-8 shrink-0 rounded border border-primary/30 overflow-hidden shadow-sm">
-                      <HR className="h-full w-full object-cover" />
-                      <div className="absolute top-0.5 left-0.5 h-[18px] w-[18px] rounded-sm bg-background/90 dark:bg-card/90 border border-border flex items-center justify-center">
-                        <Server className="h-3.5 w-3.5 text-info" />
+                  <DropdownMenuItem className="px-3 py-2 rounded-lg hover-elevate active-elevate-2 flex items-center gap-2" data-testid="menu-acid-hr">
+                    <div className="relative h-10 w-10 shrink-0 rounded-md border border-primary/35 overflow-hidden shadow-sm">
+                      <HR className="h-full w-full object-cover" style={{ objectFit: 'cover' }} />
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="h-6 w-6 rounded-full bg-background/85 dark:bg-card/80 border border-border/70 flex items-center justify-center">
+                          <Server className="h-5 w-5 text-info" />
+                        </div>
                       </div>
                     </div>
                     <span>ACID HR</span>
