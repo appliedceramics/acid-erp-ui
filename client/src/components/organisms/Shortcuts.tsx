@@ -45,7 +45,14 @@ export default function Shortcuts() {
             onClick={() => setIsManaging(!isManaging)}
             data-testid="button-manage-shortcuts"
           >
-            {isManaging ? "Done" : "Manage"}
+            {isManaging ? (
+              "Done"
+            ) : (
+              <>
+                <Settings className="h-4 w-4 mr-1.5 text-warning" />
+                Manage
+              </>
+            )}
           </Button>
         </div>
       </CardHeader>

@@ -107,7 +107,7 @@ export default function QuickStats() {
             onClick={() => setManagerOpen(true)}
             data-testid="button-manage-stats"
           >
-            <Settings className="h-4 w-4 mr-1" />
+            <Settings className="h-4 w-4 mr-1.5 text-warning" />
             Manage
           </Button>
         </div>

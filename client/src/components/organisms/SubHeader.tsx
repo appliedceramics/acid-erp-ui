@@ -4,7 +4,7 @@ import { useLocation } from "wouter";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { Search, FileText, Calendar } from "lucide-react";
+import { Search, FileText, Calendar, Settings } from "lucide-react";
 import * as LucideIcons from "lucide-react";
 import type { QuickLink } from "@shared/schema";
 import QuickLinksManager from "./QuickLinksManager";
@@ -115,6 +115,7 @@ export default function SubHeader() {
                 onClick={() => setManagerOpen(true)}
                 data-testid="button-manage-quick-links"
               >
+                <Settings className="h-4 w-4 mr-1.5 text-warning" />
                 Manage
               </Button>
             </div>
