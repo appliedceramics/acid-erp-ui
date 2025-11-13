@@ -76,7 +76,7 @@ export default function Navbar() {
                     Servers
                   </DropdownMenuLabel>
                   <DropdownMenuItem className="px-3 py-2 rounded-lg hover-elevate active-elevate-2 flex items-center gap-2" data-testid="menu-acid-usa">
-                    <div className="relative h-10 w-10 shrink-0 rounded-md border border-primary/35 overflow-hidden shadow-sm">
+                    <div className="relative h-10 w-10 shrink-0 rounded-md border border-primary/35 overflow-hidden shadow-sm bg-gray-200 dark:bg-gray-700">
                       <US className="h-full w-full object-cover" style={{ objectFit: 'cover' }} />
                       <div className="absolute inset-0 flex items-center justify-center">
                         <div className="h-6 w-6 rounded-full bg-background/85 dark:bg-card/80 border border-border/70 flex items-center justify-center">
@@ -87,7 +87,7 @@ export default function Navbar() {
                     <span>ACID USA</span>
                   </DropdownMenuItem>
                   <DropdownMenuItem className="px-3 py-2 rounded-lg hover-elevate active-elevate-2 flex items-center gap-2" data-testid="menu-acid-hr">
-                    <div className="relative h-10 w-10 shrink-0 rounded-md border border-primary/35 overflow-hidden shadow-sm">
+                    <div className="relative h-10 w-10 shrink-0 rounded-md border border-primary/35 overflow-hidden shadow-sm bg-gray-200 dark:bg-gray-700">
                       <HR className="h-full w-full object-cover" style={{ objectFit: 'cover' }} />
                       <div className="absolute inset-0 flex items-center justify-center">
                         <div className="h-6 w-6 rounded-full bg-background/85 dark:bg-card/80 border border-border/70 flex items-center justify-center">
