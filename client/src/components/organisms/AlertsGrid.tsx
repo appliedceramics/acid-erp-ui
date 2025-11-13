@@ -88,36 +88,29 @@ export default function AlertsGrid({ categories = defaultCategories }: AlertsGri
   };
 
   return (
-    <section className="space-y-4" data-testid="section-alerts-events">
+    <section className="space-y-3" data-testid="section-alerts-events">
       <div className="flex items-center justify-between gap-4 flex-wrap">
-        <div className="flex items-center gap-3">
-          <h2 className="text-xl font-bold">Today's Alerts & Events</h2>
-          <ChevronDown className="h-5 w-5 text-muted-foreground" />
-        </div>
+        <h2 className="text-lg font-bold">Alerts & Events</h2>
         <div className="flex items-center gap-2">
           <Button variant="outline" size="sm" data-testid="button-manage-alert-center">
-            Manage Your Alert Center
-          </Button>
-          <Button variant="outline" size="sm" data-testid="button-defaults">
-            Defaults
+            Manage
           </Button>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
         {categories.map((category) => {
           const isExpanded = expandedCategories.has(category.title);
           const hasAlerts = category.alerts.length > 0;
           
           return (
             <Card key={category.title} data-testid={`card-alert-category-${category.title.toLowerCase().replace(/\s+/g, '-')}`}>
-              <CardHeader className="pb-3">
+              <CardHeader className="pb-2">
                 <div className="flex items-center justify-between gap-2">
-                  <CardTitle className="text-base font-semibold flex items-center gap-2">
+                  <CardTitle className="text-sm font-semibold flex items-center gap-1.5">
                     {category.title}
-                    <HelpCircle className="h-4 w-4 text-muted-foreground" />
                   </CardTitle>
-                  {category.collapsible && (
+                  {(category.collapsible || hasAlerts) && (
                     <Button
                       variant="ghost"
                       size="icon"
@@ -126,7 +119,7 @@ export default function AlertsGrid({ categories = defaultCategories }: AlertsGri
                       data-testid={`button-toggle-${category.title.toLowerCase().replace(/\s+/g, '-')}`}
                     >
                       <ChevronDown
-                        className={`h-4 w-4 transition-transform ${
+                        className={`h-3.5 w-3.5 transition-transform ${
                           isExpanded ? "rotate-180" : ""
                         }`}
                       />
@@ -134,7 +127,7 @@ export default function AlertsGrid({ categories = defaultCategories }: AlertsGri
                   )}
                 </div>
               </CardHeader>
-              <CardContent>
+              <CardContent className="pb-3">
                 {isExpanded && hasAlerts ? (
                   <div className="space-y-1">
                     {category.alerts.map((alert) => (

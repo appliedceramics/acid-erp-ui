@@ -26,22 +26,19 @@ const defaultNews: NewsItemData[] = [
 
 export default function NewsList({ newsItems = defaultNews }: NewsListProps) {
   return (
-    <section className="space-y-4" data-testid="section-user-tips-news">
+    <section className="space-y-3" data-testid="section-user-tips-news">
       <div className="flex items-center justify-between gap-4 flex-wrap">
-        <div className="flex items-center gap-3">
-          <h2 className="text-xl font-bold">User Tips & News</h2>
-          <ChevronDown className="h-5 w-5 text-muted-foreground" />
-        </div>
+        <h2 className="text-lg font-bold">Tips & Updates</h2>
         <Button variant="outline" size="sm" data-testid="button-edit-news">
           Edit
         </Button>
       </div>
 
       <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Important Updates</CardTitle>
+        <CardHeader className="pb-3">
+          <CardTitle className="text-sm">Important Updates</CardTitle>
         </CardHeader>
-        <CardContent className="space-y-4">
+        <CardContent className="space-y-3 pb-3">
           {newsItems.map((item, index) => (
             <NewsItem
               key={index}

@@ -31,38 +31,37 @@ const defaultTasks: Task[] = [
 
 export default function TaskOverview({ tasks = defaultTasks }: TaskOverviewProps) {
   return (
-    <section className="space-y-4" data-testid="section-task-overview">
+    <section className="space-y-3" data-testid="section-task-overview">
       <div className="flex items-center justify-between gap-4 flex-wrap">
-        <div className="flex items-center gap-3">
-          <h2 className="text-xl font-bold">My Tasks</h2>
-          <ChevronDown className="h-5 w-5 text-muted-foreground" />
-        </div>
-        
-        <div className="flex items-center gap-2 flex-wrap">
-          <Button 
-            variant="secondary" 
-            size="sm"
-            data-testid="button-manage-task-settings"
-          >
-            Manage task settings
-          </Button>
-          <Button 
-            variant="outline" 
-            size="sm"
-            data-testid="button-filter-tasks"
-          >
-            <Filter className="h-4 w-4 mr-2" />
-            Filters
-          </Button>
-          <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2">
+          <h2 className="text-lg font-bold">My Tasks</h2>
+          <div className="flex items-center gap-1.5">
             <StatusBadge status="new" />
             <StatusBadge status="in-process" />
             <StatusBadge status="complete" />
           </div>
         </div>
+        
+        <div className="flex items-center gap-2">
+          <Button 
+            variant="outline" 
+            size="sm"
+            data-testid="button-filter-tasks"
+          >
+            <Filter className="h-3.5 w-3.5 mr-1.5" />
+            Filter
+          </Button>
+          <Button 
+            variant="outline" 
+            size="sm"
+            data-testid="button-manage-task-settings"
+          >
+            Settings
+          </Button>
+        </div>
       </div>
       
-      <div className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory" data-testid="container-tasks-scroll">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3" data-testid="container-tasks-grid">
         {tasks.map((task) => (
           <TaskCard
             key={task.id}
