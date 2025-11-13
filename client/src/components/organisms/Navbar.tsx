@@ -12,7 +12,8 @@ import {
   Briefcase,
   Calculator,
   Factory,
-  ShieldCheck
+  ShieldCheck,
+  Settings
 } from "lucide-react";
 import ThemeToggle from "@/components/atoms/ThemeToggle";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
@@ -29,6 +30,7 @@ import {
 
 export default function Navbar() {
   const [profileDialogOpen, setProfileDialogOpen] = useState(false);
+  const [systemDateActive, setSystemDateActive] = useState(false);
 
   const { data: profile } = useQuery<UserProfile | null>({
     queryKey: ["/api/user-profile"],
@@ -222,12 +224,17 @@ export default function Navbar() {
                 Help Desk
               </Button>
               <Button 
-                variant="outline" 
+                variant={systemDateActive ? "destructive" : "outline"}
                 size="sm"
-                data-testid="button-change-date"
+                onClick={() => setSystemDateActive(!systemDateActive)}
+                className={`toggle-elevate border-2 ${systemDateActive ? 'toggle-elevated border-destructive' : 'border-muted-foreground/30 text-muted-foreground hover:text-foreground'}`}
+                data-testid="button-system-date"
               >
-                <Calendar className="h-4 w-4 mr-1.5" />
-                Change Date
+                <div className="relative h-4 w-4 mr-1.5">
+                  <Calendar className="h-4 w-4 absolute" />
+                  <Settings className="h-2.5 w-2.5 absolute -right-0.5 -bottom-0.5" />
+                </div>
+                System Date
               </Button>
             </div>
 
@@ -300,9 +307,16 @@ export default function Navbar() {
                     <HelpCircle className="h-4 w-4 mr-2" />
                     Help Desk
                   </DropdownMenuItem>
-                  <DropdownMenuItem data-testid="mobile-menu-date">
-                    <Calendar className="h-4 w-4 mr-2" />
-                    Change Date
+                  <DropdownMenuItem 
+                    onClick={() => setSystemDateActive(!systemDateActive)}
+                    data-testid="mobile-menu-date"
+                    className={systemDateActive ? 'text-destructive' : 'text-muted-foreground'}
+                  >
+                    <div className="relative h-4 w-4 mr-2">
+                      <Calendar className="h-4 w-4 absolute" />
+                      <Settings className="h-2.5 w-2.5 absolute -right-0.5 -bottom-0.5" />
+                    </div>
+                    System Date
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
