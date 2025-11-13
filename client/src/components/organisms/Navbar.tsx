@@ -23,6 +23,8 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 
 export default function Navbar() {
@@ -55,61 +57,155 @@ export default function Navbar() {
                   Dashboard
                 </Link>
               </Button>
-              <Button 
-                variant="ghost" 
-                size="sm"
-                asChild
-                data-testid="button-nav-reporting"
-              >
-                <Link href="/reporting">
-                  <BarChart3 className="h-4 w-4 mr-1.5" />
-                  Reporting
-                </Link>
-              </Button>
-              <Button 
-                variant="ghost" 
-                size="sm"
-                asChild
-                data-testid="button-nav-business"
-              >
-                <Link href="/business">
-                  <Briefcase className="h-4 w-4 mr-1.5" />
-                  Business
-                </Link>
-              </Button>
-              <Button 
-                variant="ghost" 
-                size="sm"
-                asChild
-                data-testid="button-nav-accounting"
-              >
-                <Link href="/accounting">
-                  <Calculator className="h-4 w-4 mr-1.5" />
-                  Accounting
-                </Link>
-              </Button>
-              <Button 
-                variant="ghost" 
-                size="sm"
-                asChild
-                data-testid="button-nav-production"
-              >
-                <Link href="/production">
-                  <Factory className="h-4 w-4 mr-1.5" />
-                  Production
-                </Link>
-              </Button>
-              <Button 
-                variant="ghost" 
-                size="sm"
-                asChild
-                data-testid="button-nav-quality-control"
-              >
-                <Link href="/quality-control">
-                  <ShieldCheck className="h-4 w-4 mr-1.5" />
-                  Quality Control
-                </Link>
-              </Button>
+              
+              {/* Reporting Dropdown */}
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button 
+                    variant="ghost" 
+                    size="sm"
+                    data-testid="button-nav-reporting"
+                  >
+                    <BarChart3 className="h-4 w-4 mr-1.5" />
+                    Reporting
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start" className="w-48">
+                  <DropdownMenuItem data-testid="submenu-reporting-general">
+                    General
+                  </DropdownMenuItem>
+                  <DropdownMenuItem data-testid="submenu-reporting-sales">
+                    Sales
+                  </DropdownMenuItem>
+                  <DropdownMenuItem data-testid="submenu-reporting-purchasing">
+                    Purchasing
+                  </DropdownMenuItem>
+                  <DropdownMenuItem data-testid="submenu-reporting-accounting">
+                    Accounting
+                  </DropdownMenuItem>
+                  <DropdownMenuItem data-testid="submenu-reporting-production">
+                    Production
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+
+              {/* Business Dropdown */}
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button 
+                    variant="ghost" 
+                    size="sm"
+                    data-testid="button-nav-business"
+                  >
+                    <Briefcase className="h-4 w-4 mr-1.5" />
+                    Business
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start" className="w-48">
+                  <DropdownMenuItem data-testid="submenu-business-catalogs">
+                    Catalogs
+                  </DropdownMenuItem>
+                  <DropdownMenuItem data-testid="submenu-business-hr">
+                    Human Resources
+                  </DropdownMenuItem>
+                  <DropdownMenuItem data-testid="submenu-business-sales">
+                    Sales
+                  </DropdownMenuItem>
+                  <DropdownMenuItem data-testid="submenu-business-purchasing">
+                    Purchasing
+                  </DropdownMenuItem>
+                  <DropdownMenuItem data-testid="submenu-business-pisak">
+                    PISAK
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+
+              {/* Accounting Dropdown */}
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button 
+                    variant="ghost" 
+                    size="sm"
+                    data-testid="button-nav-accounting"
+                  >
+                    <Calculator className="h-4 w-4 mr-1.5" />
+                    Accounting
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start" className="w-48">
+                  <DropdownMenuItem data-testid="submenu-accounting-receivable">
+                    Accounts Receivable
+                  </DropdownMenuItem>
+                  <DropdownMenuItem data-testid="submenu-accounting-payable">
+                    Accounts Payable
+                  </DropdownMenuItem>
+                  <DropdownMenuItem data-testid="submenu-accounting-ledger">
+                    General Ledger
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+
+              {/* Production Dropdown */}
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button 
+                    variant="ghost" 
+                    size="sm"
+                    data-testid="button-nav-production"
+                  >
+                    <Factory className="h-4 w-4 mr-1.5" />
+                    Production
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start" className="w-56">
+                  <DropdownMenuItem data-testid="submenu-production-housekeeping">
+                    Housekeeping
+                  </DropdownMenuItem>
+                  <DropdownMenuItem data-testid="submenu-production-it">
+                    IT Dept.
+                  </DropdownMenuItem>
+                  <DropdownMenuItem data-testid="submenu-production-maintenance">
+                    Machine Maintenance
+                  </DropdownMenuItem>
+                  <DropdownMenuItem data-testid="submenu-production-manufacturing">
+                    Manufacturing
+                  </DropdownMenuItem>
+                  <DropdownMenuItem data-testid="submenu-production-shipping">
+                    Shipping
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+
+              {/* Quality Control Dropdown */}
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button 
+                    variant="ghost" 
+                    size="sm"
+                    data-testid="button-nav-quality-control"
+                  >
+                    <ShieldCheck className="h-4 w-4 mr-1.5" />
+                    Quality Control
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start" className="w-56">
+                  <DropdownMenuItem data-testid="submenu-qc-samples">
+                    Samples
+                  </DropdownMenuItem>
+                  <DropdownMenuItem data-testid="submenu-qc-idr">
+                    IDR Reporting
+                  </DropdownMenuItem>
+                  <DropdownMenuItem data-testid="submenu-qc-edr">
+                    EDR Reporting
+                  </DropdownMenuItem>
+                  <DropdownMenuItem data-testid="submenu-qc-action-forms">
+                    Action Forms
+                  </DropdownMenuItem>
+                  <DropdownMenuItem data-testid="submenu-qc-general-requests">
+                    General Action Requests
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
             </div>
           </div>
 
