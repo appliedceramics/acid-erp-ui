@@ -32,18 +32,19 @@ import {
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { useToast } from "@/hooks/use-toast";
 import logoImage from "@assets/ACI_LOGO-400-png_1763027135425.png";
+import * as FlagIcons from 'country-flag-icons/react/3x2';
 
 const countries = [
-  { code: "US", name: "United States", dialCode: "+1" },
-  { code: "HR", name: "Croatia", dialCode: "+385" },
-  { code: "DE", name: "Germany", dialCode: "+49" },
-  { code: "GB", name: "United Kingdom", dialCode: "+44" },
-  { code: "CA", name: "Canada", dialCode: "+1" },
-  { code: "AU", name: "Australia", dialCode: "+61" },
-  { code: "FR", name: "France", dialCode: "+33" },
-  { code: "IT", name: "Italy", dialCode: "+39" },
-  { code: "ES", name: "Spain", dialCode: "+34" },
-  { code: "NL", name: "Netherlands", dialCode: "+31" },
+  { code: "US", name: "United States", dialCode: "+1", FlagIcon: FlagIcons.US },
+  { code: "HR", name: "Croatia", dialCode: "+385", FlagIcon: FlagIcons.HR },
+  { code: "DE", name: "Germany", dialCode: "+49", FlagIcon: FlagIcons.DE },
+  { code: "GB", name: "United Kingdom", dialCode: "+44", FlagIcon: FlagIcons.GB },
+  { code: "CA", name: "Canada", dialCode: "+1", FlagIcon: FlagIcons.CA },
+  { code: "AU", name: "Australia", dialCode: "+61", FlagIcon: FlagIcons.AU },
+  { code: "FR", name: "France", dialCode: "+33", FlagIcon: FlagIcons.FR },
+  { code: "IT", name: "Italy", dialCode: "+39", FlagIcon: FlagIcons.IT },
+  { code: "ES", name: "Spain", dialCode: "+34", FlagIcon: FlagIcons.ES },
+  { code: "NL", name: "Netherlands", dialCode: "+31", FlagIcon: FlagIcons.NL },
 ];
 
 const profileFormSchema = z.object({
@@ -292,7 +293,8 @@ export default function ProfileEditor({ open, onOpenChange }: ProfileEditorProps
                           <SelectTrigger data-testid="select-country-code">
                             <SelectValue>
                               {selectedCountry && (
-                                <span className="flex items-center gap-1.5">
+                                <span className="flex items-center gap-2">
+                                  <selectedCountry.FlagIcon className="w-5 h-4" />
                                   <span className="font-medium">{selectedCountry.code}</span>
                                   <span className="text-muted-foreground">{selectedCountry.dialCode}</span>
                                 </span>
@@ -308,6 +310,7 @@ export default function ProfileEditor({ open, onOpenChange }: ProfileEditorProps
                               data-testid={`option-country-${country.code}`}
                             >
                               <span className="flex items-center gap-2">
+                                <country.FlagIcon className="w-5 h-4" />
                                 <span className="font-medium min-w-[2rem]">{country.code}</span>
                                 <span>{country.name}</span>
                                 <span className="text-muted-foreground">
