@@ -46,10 +46,10 @@
   --warning-foreground: 0 0% 17.6%;
   --warning-soft: 35 85% 88%;
   --warning-soft-foreground: 32 80% 30%;
-  --info: 207 90% 54%;
+  --info: 196 83% 55%;
   --info-foreground: 0 0% 100%;
-  --info-soft: 207 65% 90%;
-  --info-soft-foreground: 207 70% 32%;
+  --info-soft: 196 70% 88%;
+  --info-soft-foreground: 196 65% 30%;
   --input: 0 0% 87.5%;
   --ring: 207 90% 54%;
   --chart-1: 211 85% 35%;
@@ -144,10 +144,10 @@
   --warning-foreground: 0 0% 17.6%;
   --warning-soft: 35 45% 28%;
   --warning-soft-foreground: 35 85% 82%;
-  --info: 207 90% 54%;
-  --info-foreground: 0 0% 100%;
-  --info-soft: 207 40% 28%;
-  --info-soft-foreground: 207 65% 84%;
+  --info: 196 70% 60%;
+  --info-foreground: 0 0% 10%;
+  --info-soft: 196 40% 32%;
+  --info-soft-foreground: 196 65% 82%;
   --input: 0 0% 28%;
   --ring: 207 90% 54%;
   --chart-1: 211 85% 65%;
