@@ -12,13 +12,20 @@ import {
   Calculator,
   Factory,
   ShieldCheck,
-  Settings
+  Settings,
+  Server,
+  ChefHat,
+  Bookmark,
+  KeyRound
 } from "lucide-react";
 import ThemeToggle from "@/components/atoms/ThemeToggle";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import ProfileEditor from "@/components/organisms/ProfileEditor";
 import logoImage from "@assets/ACI_LOGO-400-png_1763027135425.png";
 import helpDeskLogo from "@assets/OngoingIT_logo-2-rgb IT ONLY_1763049689844.png";
+import gepardLogo from "@assets/gepard-192_1763050673725.png";
+import US from "country-flag-icons/react/3x2/US";
+import HR from "country-flag-icons/react/3x2/HR";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -41,12 +48,112 @@ export default function Navbar() {
         <div className="flex items-center justify-between gap-4 h-16">
           {/* Logo and Navigation */}
           <div className="flex items-center gap-4">
-            <img 
-              src={logoImage} 
-              alt="Applied Ceramics Inc" 
-              className="h-10 w-auto"
-              data-testid="logo-image"
-            />
+            {/* ACID Logo Dropdown - Premium Menu */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  className="p-0 h-10 hover:bg-transparent focus-visible:ring-2 focus-visible:ring-primary/60"
+                  aria-label="ACID Systems Menu"
+                  data-testid="button-acid-logo-menu"
+                >
+                  <img 
+                    src={logoImage} 
+                    alt="Applied Ceramics Inc" 
+                    className="h-10 w-auto object-contain"
+                    data-testid="logo-image"
+                  />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent 
+                align="start" 
+                sideOffset={12}
+                className="w-72 p-3 space-y-3 bg-gradient-to-br from-card via-card/95 to-accent/60 border border-primary/20 shadow-lg"
+              >
+                {/* Servers Section */}
+                <div className="space-y-1">
+                  <DropdownMenuLabel className="text-xs text-muted-foreground px-2">
+                    Servers
+                  </DropdownMenuLabel>
+                  <DropdownMenuItem className="px-3 py-2 rounded-lg hover-elevate active-elevate-2 flex items-center gap-3" data-testid="menu-acid-usa">
+                    <div className="relative h-6 w-6 shrink-0 flex items-center justify-center">
+                      <Server className="h-5 w-5 text-info" />
+                      <div className="absolute -right-1 -bottom-1 h-3 w-3 rounded-full overflow-hidden bg-background/80 dark:bg-card/80 border border-border">
+                        <US className="h-full w-full object-cover" />
+                      </div>
+                    </div>
+                    <span>ACID USA</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="px-3 py-2 rounded-lg hover-elevate active-elevate-2 flex items-center gap-3" data-testid="menu-acid-hr">
+                    <div className="relative h-6 w-6 shrink-0 flex items-center justify-center">
+                      <Server className="h-5 w-5 text-info" />
+                      <div className="absolute -right-1 -bottom-1 h-3 w-3 rounded-full overflow-hidden bg-background/80 dark:bg-card/80 border border-border">
+                        <HR className="h-full w-full object-cover" />
+                      </div>
+                    </div>
+                    <span>ACID HR</span>
+                  </DropdownMenuItem>
+                </div>
+
+                <DropdownMenuSeparator />
+
+                {/* Applications Section */}
+                <div className="space-y-1">
+                  <DropdownMenuLabel className="text-xs text-muted-foreground px-2">
+                    Applications
+                  </DropdownMenuLabel>
+                  <DropdownMenuItem className="px-3 py-2 rounded-lg hover-elevate active-elevate-2 flex items-center gap-3" data-testid="menu-gastro">
+                    <div className="h-6 w-6 shrink-0 flex items-center justify-center">
+                      <ChefHat className="h-5 w-5 text-orange-500 dark:text-orange-400" />
+                    </div>
+                    <span>GASTRO</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="px-3 py-2 rounded-lg hover-elevate active-elevate-2 flex items-center gap-3 group" data-testid="menu-gepard">
+                    <div className="h-6 w-6 shrink-0 flex items-center justify-center">
+                      <img
+                        src={gepardLogo}
+                        alt="Gepard"
+                        className="h-[22px] w-[22px] object-contain transition-all duration-200 ease-out grayscale contrast-105 brightness-95 group-hover:grayscale-0 group-hover:brightness-102 group-hover:scale-105"
+                        data-testid="img-gepard-logo"
+                      />
+                    </div>
+                    <span>Gepard Thin Client</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="px-3 py-2 rounded-lg hover-elevate active-elevate-2 flex items-center gap-3 group" data-testid="menu-adminzone">
+                    <div className="h-6 w-6 shrink-0 flex items-center justify-center">
+                      <img
+                        src={helpDeskLogo}
+                        alt="OngoingIT"
+                        className="h-5 w-5 object-contain transition-all duration-200 ease-out grayscale contrast-105 brightness-95 group-hover:grayscale-0 group-hover:brightness-102 group-hover:scale-105"
+                        data-testid="img-adminzone-logo"
+                      />
+                    </div>
+                    <span>AdminZone</span>
+                  </DropdownMenuItem>
+                </div>
+
+                <DropdownMenuSeparator />
+
+                {/* Utilities Section */}
+                <div className="space-y-1">
+                  <DropdownMenuLabel className="text-xs text-muted-foreground px-2">
+                    Utilities
+                  </DropdownMenuLabel>
+                  <DropdownMenuItem className="px-3 py-2 rounded-lg hover-elevate active-elevate-2 flex items-center gap-3" data-testid="menu-bookmarks">
+                    <div className="h-6 w-6 shrink-0 flex items-center justify-center">
+                      <Bookmark className="h-5 w-5 text-success" />
+                    </div>
+                    <span>Bookmarks</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="px-3 py-2 rounded-lg hover-elevate active-elevate-2 flex items-center gap-3" data-testid="menu-passwords">
+                    <div className="h-6 w-6 shrink-0 flex items-center justify-center">
+                      <KeyRound className="h-5 w-5 text-warning" />
+                    </div>
+                    <span>Passwords</span>
+                  </DropdownMenuItem>
+                </div>
+              </DropdownMenuContent>
+            </DropdownMenu>
             <div className="hidden md:flex items-center gap-1">
               <Button 
                 variant="ghost" 

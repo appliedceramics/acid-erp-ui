@@ -134,15 +134,21 @@ server/
 3. **Created Shortcuts/Favorites** component for quick access management
 4. **Redesigned Navbar** with:
    - Lighter background (uses card background)
-   - ACI company logo
-   - Search menu with dropdown
-   - Company directory, Help Desk, Change Date buttons
-   - Responsive mobile menu
+   - **Premium ACID Logo Dropdown Menu** featuring:
+     - Wider layout (w-72) with gradient background and primary border accent
+     - Three organized sections: Servers, Applications, Utilities
+     - Server items with flag badges (USA, Croatia) in circular overlays
+     - Colored icons: Info (servers), Orange (GASTRO), Success (Bookmarks), Warning (Passwords)
+     - Logo items (Gepard, AdminZone) with grayscale-to-color transitions
+     - Enhanced hover states with elevation effects
    - **Enhanced Help Desk button** with OngoingIT logo featuring:
      - Grayscale filter by default
      - Smooth color transition on hover/focus/press (200ms ease-out)
      - Subtle scale animation (105%) on interaction
      - Responsive sizing: 20x20px desktop, 18x18px mobile
+   - Search menu with dropdown
+   - Company directory, Help Desk, Change Date buttons
+   - Responsive mobile menu
 5. **Tightened layout** - Reduced spacing for more information-dense design
 6. **Added Quick Stats** panel showing real-time metrics
 7. **Enhanced QuickActions** bar with search and action buttons
@@ -173,7 +179,8 @@ server/
 ## Assets
 
 - Company logo (ACI): `attached_assets/ACI_LOGO-400-png_1763027135425.png`
-- Help Desk logo (OngoingIT): `attached_assets/OngoingIT_logo-2-rgb IT ONLY_1763049689844.png`
+- Help Desk/AdminZone logo (OngoingIT): `attached_assets/OngoingIT_logo-2-rgb IT ONLY_1763049689844.png`
+- Gepard Thin Client logo: `attached_assets/gepard-192_1763050673725.png`
 
 ## Testing
 
