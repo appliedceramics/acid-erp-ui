@@ -1,20 +1,30 @@
+import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
-import { CheckCircle2, Clock, AlertTriangle, Package } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Settings } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import * as LucideIcons from "lucide-react";
+import QuickStatsManager from "./QuickStatsManager";
+import type { QuickStat } from "@shared/schema";
 
 interface StatCardProps {
-  icon: React.ElementType;
   label: string;
   value: number;
-  trend?: string;
-  color: string;
+  trend?: string | null;
+  iconName: string;
+  iconColor: string;
+  gradientColor: string;
 }
 
-function StatCard({ icon: Icon, label, value, trend, color }: StatCardProps) {
+function StatCard({ label, value, trend, iconName, iconColor, gradientColor }: StatCardProps) {
+  const Icon = (LucideIcons as any)[iconName] || LucideIcons.HelpCircle;
+  
   const getGradient = () => {
-    if (color.includes("info")) return "linear-gradient(to bottom right, var(--card), var(--card), hsl(var(--info) / 0.08))";
-    if (color.includes("success")) return "linear-gradient(to bottom right, var(--card), var(--card), hsl(var(--success) / 0.08))";
-    if (color.includes("warning")) return "linear-gradient(to bottom right, var(--card), var(--card), hsl(var(--warning) / 0.08))";
-    return "linear-gradient(to bottom right, var(--card), var(--card), hsl(var(--primary) / 0.08))";
+    return `linear-gradient(to bottom right, var(--card), var(--card), hsl(var(--${gradientColor}) / 0.08))`;
+  };
+
+  const getIconColorClass = () => {
+    return `bg-${iconColor}/10 text-${iconColor}`;
   };
 
   return (
@@ -28,7 +38,7 @@ function StatCard({ icon: Icon, label, value, trend, color }: StatCardProps) {
               <p className="text-xs text-muted-foreground mt-1">{trend}</p>
             )}
           </div>
-          <div className={`p-3 rounded-md ${color}`}>
+          <div className={`p-3 rounded-md ${getIconColorClass()}`}>
             <Icon className="h-5 w-5" />
           </div>
         </div>
@@ -38,37 +48,59 @@ function StatCard({ icon: Icon, label, value, trend, color }: StatCardProps) {
 }
 
 export default function QuickStats() {
-  //todo: remove mock functionality
+  const [managerOpen, setManagerOpen] = useState(false);
+  
+  const { data: stats = [], isLoading, refetch } = useQuery<QuickStat[]>({
+    queryKey: ["/api/quick-stats"],
+  });
+
+  if (isLoading) {
+    return (
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3" data-testid="section-quick-stats">
+        <div className="h-24 bg-card rounded-xl animate-pulse" />
+        <div className="h-24 bg-card rounded-xl animate-pulse" />
+        <div className="h-24 bg-card rounded-xl animate-pulse" />
+        <div className="h-24 bg-card rounded-xl animate-pulse" />
+      </div>
+    );
+  }
+
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-3" data-testid="section-quick-stats">
-      <StatCard
-        icon={Clock}
-        label="In Progress"
-        value={12}
-        trend="+3 this week"
-        color="bg-info/10 text-info"
+    <>
+      <div className="space-y-3">
+        <div className="flex items-center justify-between">
+          <h2 className="text-sm font-semibold text-muted-foreground">Quick Stats</h2>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setManagerOpen(true)}
+            data-testid="button-manage-stats"
+          >
+            <Settings className="h-4 w-4 mr-1" />
+            Manage
+          </Button>
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3" data-testid="section-quick-stats">
+          {stats.map((stat) => (
+            <StatCard
+              key={stat.id}
+              label={stat.label}
+              value={stat.value}
+              trend={stat.trend}
+              iconName={stat.iconName}
+              iconColor={stat.iconColor}
+              gradientColor={stat.gradientColor}
+            />
+          ))}
+        </div>
+      </div>
+
+      <QuickStatsManager
+        open={managerOpen}
+        onOpenChange={setManagerOpen}
+        stats={stats}
+        onUpdate={refetch}
       />
-      <StatCard
-        icon={CheckCircle2}
-        label="Completed"
-        value={45}
-        trend="+8 this week"
-        color="bg-success/10 text-success"
-      />
-      <StatCard
-        icon={AlertTriangle}
-        label="Pending"
-        value={7}
-        trend="2 urgent"
-        color="bg-warning/10 text-warning"
-      />
-      <StatCard
-        icon={Package}
-        label="Total Orders"
-        value={64}
-        trend="This month"
-        color="bg-primary/10 text-primary"
-      />
-    </div>
+    </>
   );
 }
