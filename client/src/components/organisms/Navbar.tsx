@@ -26,6 +26,10 @@ import helpDeskLogo from "@assets/OngoingIT_logo-2-rgb IT ONLY_1763049689844.png
 import gepardLogo from "@assets/gepard-192_1763050673725.png";
 import US from "country-flag-icons/react/3x2/US";
 import HR from "country-flag-icons/react/3x2/HR";
+import DE from "country-flag-icons/react/3x2/DE";
+import TW from "country-flag-icons/react/3x2/TW";
+import ES from "country-flag-icons/react/3x2/ES";
+import VN from "country-flag-icons/react/3x2/VN";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -35,9 +39,19 @@ import {
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 
+const languages = [
+  { code: 'en', name: 'English', Flag: US },
+  { code: 'hr', name: 'Croatian', Flag: HR },
+  { code: 'de', name: 'German', Flag: DE },
+  { code: 'tw', name: 'Taiwanese', Flag: TW },
+  { code: 'es', name: 'Spanish', Flag: ES },
+  { code: 'vn', name: 'Vietnamese', Flag: VN },
+];
+
 export default function Navbar() {
   const [profileDialogOpen, setProfileDialogOpen] = useState(false);
   const [systemDateActive, setSystemDateActive] = useState(false);
+  const [selectedLanguage, setSelectedLanguage] = useState('en');
 
   const { data: profile } = useQuery<UserProfile | null>({
     queryKey: ["/api/user-profile"],
@@ -376,6 +390,54 @@ export default function Navbar() {
               />
               <AvatarFallback>AC</AvatarFallback>
             </Avatar>
+
+            {/* Language Selector */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button 
+                  variant="ghost" 
+                  size="icon"
+                  className="h-8 w-8"
+                  aria-label="Select language"
+                  data-testid="button-language-selector"
+                >
+                  {(() => {
+                    const currentLang = languages.find(lang => lang.code === selectedLanguage);
+                    const FlagComponent = currentLang?.Flag || US;
+                    return (
+                      <div className="h-5 w-5 rounded-sm overflow-hidden border border-border/50 shadow-sm">
+                        <FlagComponent className="h-full w-full object-cover" style={{ objectFit: 'cover' }} />
+                      </div>
+                    );
+                  })()}
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-48">
+                <DropdownMenuLabel className="text-xs text-muted-foreground">
+                  Select Language
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                {languages.map((language) => {
+                  const FlagComponent = language.Flag;
+                  return (
+                    <DropdownMenuItem 
+                      key={language.code}
+                      onClick={() => setSelectedLanguage(language.code)}
+                      className="px-3 py-2 rounded-lg hover-elevate active-elevate-2 flex items-center gap-3"
+                      data-testid={`menu-language-${language.code}`}
+                    >
+                      <div className="h-5 w-7 shrink-0 rounded-sm overflow-hidden border border-border/50 shadow-sm">
+                        <FlagComponent className="h-full w-full object-cover" style={{ objectFit: 'cover' }} />
+                      </div>
+                      <span>{language.name}</span>
+                      {selectedLanguage === language.code && (
+                        <div className="ml-auto h-1.5 w-1.5 rounded-full bg-primary" />
+                      )}
+                    </DropdownMenuItem>
+                  );
+                })}
+              </DropdownMenuContent>
+            </DropdownMenu>
 
             <ThemeToggle />
 
