@@ -4,7 +4,6 @@ import { useQuery } from "@tanstack/react-query";
 import type { UserProfile } from "@shared/schema";
 import { Button } from "@/components/ui/button";
 import { 
-  HelpCircle, 
   Home, 
   Calendar,
   Menu,
@@ -19,6 +18,7 @@ import ThemeToggle from "@/components/atoms/ThemeToggle";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import ProfileEditor from "@/components/organisms/ProfileEditor";
 import logoImage from "@assets/ACI_LOGO-400-png_1763027135425.png";
+import helpDeskLogo from "@assets/OngoingIT_logo-2-rgb IT ONLY_1763049689844.png";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -218,9 +218,16 @@ export default function Navbar() {
               <Button 
                 variant="outline" 
                 size="sm"
+                className="gap-2 group"
+                aria-label="Help Desk"
                 data-testid="button-help-desk"
               >
-                <HelpCircle className="h-4 w-4 mr-1.5" />
+                <img
+                  src={helpDeskLogo}
+                  alt=""
+                  className="h-5 w-5 object-contain transition-all duration-200 ease-out grayscale contrast-105 brightness-95 group-hover:grayscale-0 group-hover:brightness-102 group-hover:scale-105 group-focus-visible:grayscale-0 group-focus-visible:brightness-102 group-focus-visible:scale-105 group-active:grayscale-0 group-active:brightness-102 group-active:scale-105"
+                  data-testid="img-helpdesk-logo"
+                />
                 Help Desk
               </Button>
               <Button 
@@ -305,8 +312,13 @@ export default function Navbar() {
                       Quality Control
                     </Link>
                   </DropdownMenuItem>
-                  <DropdownMenuItem data-testid="mobile-menu-help">
-                    <HelpCircle className="h-4 w-4 mr-2" />
+                  <DropdownMenuItem data-testid="mobile-menu-help" className="group">
+                    <img
+                      src={helpDeskLogo}
+                      alt=""
+                      className="h-[18px] w-[18px] object-contain mr-2 transition-all duration-200 ease-out grayscale contrast-105 brightness-95 group-hover:grayscale-0 group-hover:brightness-102 group-hover:scale-105 group-focus-visible:grayscale-0 group-focus-visible:brightness-102 group-focus-visible:scale-105"
+                      data-testid="img-helpdesk-logo-mobile"
+                    />
                     Help Desk
                   </DropdownMenuItem>
                   <DropdownMenuItem 

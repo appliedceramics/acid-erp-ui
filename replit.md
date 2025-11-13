@@ -138,9 +138,18 @@ server/
    - Search menu with dropdown
    - Company directory, Help Desk, Change Date buttons
    - Responsive mobile menu
+   - **Enhanced Help Desk button** with OngoingIT logo featuring:
+     - Grayscale filter by default
+     - Smooth color transition on hover/focus/press (200ms ease-out)
+     - Subtle scale animation (105%) on interaction
+     - Responsive sizing: 20x20px desktop, 18x18px mobile
 5. **Tightened layout** - Reduced spacing for more information-dense design
 6. **Added Quick Stats** panel showing real-time metrics
 7. **Enhanced QuickActions** bar with search and action buttons
+8. **Refined color palette**:
+   - Primary blue darkened to L=36% (light) / L=40% (dark) for better contrast
+   - Info color changed to distinct teal/cyan (hue 196) to differentiate from primary blue
+   - 19 lightness units separation between primary and info for clear visual distinction
 
 ## Development Notes
 
@@ -163,7 +172,8 @@ server/
 
 ## Assets
 
-- Company logo: `attached_assets/ACI_LOGO-400-png_1763027135425.png`
+- Company logo (ACI): `attached_assets/ACI_LOGO-400-png_1763027135425.png`
+- Help Desk logo (OngoingIT): `attached_assets/OngoingIT_logo-2-rgb IT ONLY_1763049689844.png`
 
 ## Testing
 
