@@ -227,12 +227,14 @@ export default function Navbar() {
                 variant={systemDateActive ? "destructive" : "outline"}
                 size="sm"
                 onClick={() => setSystemDateActive(!systemDateActive)}
-                className={`toggle-elevate border-2 ${systemDateActive ? 'toggle-elevated border-destructive' : 'border-muted-foreground/30 text-muted-foreground hover:text-foreground'}`}
+                className={`toggle-elevate border-2 ${systemDateActive ? 'toggle-elevated border-destructive' : 'border-muted-foreground/30 hover:text-foreground'}`}
                 data-testid="button-system-date"
               >
                 <div className="relative h-4 w-4 mr-1.5">
-                  <Calendar className="h-4 w-4 absolute" />
-                  <Settings className="h-2.5 w-2.5 absolute -right-0.5 -bottom-0.5" />
+                  <Calendar className={`h-4 w-4 ${systemDateActive ? 'text-destructive-foreground' : 'text-muted-foreground'}`} />
+                  <span className="absolute -right-1 -bottom-1 bg-background dark:bg-card rounded-full p-0.5 border border-border">
+                    <Settings className={`h-2.5 w-2.5 ${systemDateActive ? 'text-warning-foreground' : 'text-warning'}`} />
+                  </span>
                 </div>
                 System Date
               </Button>
@@ -310,11 +312,12 @@ export default function Navbar() {
                   <DropdownMenuItem 
                     onClick={() => setSystemDateActive(!systemDateActive)}
                     data-testid="mobile-menu-date"
-                    className={systemDateActive ? 'text-destructive' : 'text-muted-foreground'}
                   >
                     <div className="relative h-4 w-4 mr-2">
-                      <Calendar className="h-4 w-4 absolute" />
-                      <Settings className="h-2.5 w-2.5 absolute -right-0.5 -bottom-0.5" />
+                      <Calendar className={`h-4 w-4 ${systemDateActive ? 'text-destructive' : 'text-muted-foreground'}`} />
+                      <span className="absolute -right-1 -bottom-1 bg-background dark:bg-card rounded-full p-0.5 border border-border">
+                        <Settings className={`h-2.5 w-2.5 ${systemDateActive ? 'text-warning-foreground' : 'text-warning'}`} />
+                      </span>
                     </div>
                     System Date
                   </DropdownMenuItem>
