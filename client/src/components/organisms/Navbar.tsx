@@ -1,4 +1,7 @@
+import { useState } from "react";
 import { Link } from "wouter";
+import { useQuery } from "@tanstack/react-query";
+import type { UserProfile } from "@shared/schema";
 import { Button } from "@/components/ui/button";
 import { 
   HelpCircle, 
@@ -12,6 +15,8 @@ import {
   ShieldCheck
 } from "lucide-react";
 import ThemeToggle from "@/components/atoms/ThemeToggle";
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import ProfileEditor from "@/components/organisms/ProfileEditor";
 import logoImage from "@assets/ACI_LOGO-400-png_1763027135425.png";
 import {
   DropdownMenu,
@@ -21,6 +26,11 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 export default function Navbar() {
+  const [profileDialogOpen, setProfileDialogOpen] = useState(false);
+
+  const { data: profile } = useQuery<UserProfile | null>({
+    queryKey: ["/api/user-profile"],
+  });
   return (
     <nav className="border-b bg-card" data-testid="navbar">
       <div className="max-w-[1600px] mx-auto px-4 md:px-6">
@@ -125,6 +135,18 @@ export default function Navbar() {
               </Button>
             </div>
 
+            <Avatar 
+              className="h-8 w-8 cursor-pointer hover-elevate"
+              onClick={() => setProfileDialogOpen(true)}
+              data-testid="avatar-user-profile"
+            >
+              <AvatarImage 
+                src={profile?.profileImage || logoImage} 
+                alt="Profile" 
+              />
+              <AvatarFallback>AC</AvatarFallback>
+            </Avatar>
+
             <ThemeToggle />
 
             {/* Mobile Menu */}
@@ -192,6 +214,11 @@ export default function Navbar() {
           </div>
         </div>
       </div>
+      
+      <ProfileEditor 
+        open={profileDialogOpen}
+        onOpenChange={setProfileDialogOpen}
+      />
     </nav>
   );
 }

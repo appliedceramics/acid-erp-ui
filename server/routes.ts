@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertQuickStatSchema, insertQuickLinkSchema } from "@shared/schema";
+import { insertQuickStatSchema, insertQuickLinkSchema, insertUserProfileSchema } from "@shared/schema";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Quick Stats routes
@@ -117,6 +117,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(links);
     } catch (error) {
       res.status(400).json({ message: "Failed to reorder quick links" });
+    }
+  });
+
+  // User Profile routes
+  app.get("/api/user-profile", async (_req, res) => {
+    try {
+      const userId = "default-user";
+      const profile = await storage.getUserProfile(userId);
+      res.json(profile || null);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch user profile" });
+    }
+  });
+
+  app.post("/api/user-profile", async (req, res) => {
+    try {
+      const userId = "default-user";
+      const profileData = { ...req.body, userId };
+      const parsed = insertUserProfileSchema.parse(profileData);
+      const profile = await storage.upsertUserProfile(parsed);
+      res.json(profile);
+    } catch (error) {
+      res.status(400).json({ message: "Invalid user profile data" });
     }
   });
 

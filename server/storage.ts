@@ -1,4 +1,4 @@
-import { users, quickStats, quickLinks, type User, type InsertUser, type QuickStat, type InsertQuickStat, type QuickLink, type InsertQuickLink } from "@shared/schema";
+import { users, quickStats, quickLinks, userProfiles, type User, type InsertUser, type QuickStat, type InsertQuickStat, type QuickLink, type InsertQuickLink, type UserProfile, type InsertUserProfile } from "@shared/schema";
 import { db } from "./db";
 import { eq } from "drizzle-orm";
 
@@ -6,6 +6,9 @@ export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+  
+  getUserProfile(userId: string): Promise<UserProfile | undefined>;
+  upsertUserProfile(profile: InsertUserProfile): Promise<UserProfile>;
   
   getAllQuickStats(): Promise<QuickStat[]>;
   getQuickStat(id: string): Promise<QuickStat | undefined>;
@@ -39,6 +42,30 @@ export class DatabaseStorage implements IStorage {
       .values(insertUser)
       .returning();
     return user;
+  }
+
+  async getUserProfile(userId: string): Promise<UserProfile | undefined> {
+    const [profile] = await db.select().from(userProfiles).where(eq(userProfiles.userId, userId));
+    return profile || undefined;
+  }
+
+  async upsertUserProfile(profile: InsertUserProfile): Promise<UserProfile> {
+    const existing = await this.getUserProfile(profile.userId);
+    
+    if (existing) {
+      const [updated] = await db
+        .update(userProfiles)
+        .set(profile)
+        .where(eq(userProfiles.userId, profile.userId))
+        .returning();
+      return updated;
+    } else {
+      const [created] = await db
+        .insert(userProfiles)
+        .values(profile)
+        .returning();
+      return created;
+    }
   }
 
   async getAllQuickStats(): Promise<QuickStat[]> {
