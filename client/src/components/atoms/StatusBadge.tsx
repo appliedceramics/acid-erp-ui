@@ -11,22 +11,22 @@ interface StatusBadgeProps {
 const statusConfig = {
   complete: {
     icon: CheckCircle2,
-    className: "bg-success text-success-foreground hover:bg-success",
+    className: "bg-success-soft text-success-soft-foreground",
     label: "Complete"
   },
   "in-process": {
     icon: Clock,
-    className: "bg-info text-info-foreground hover:bg-info",
+    className: "bg-info-soft text-info-soft-foreground",
     label: "In Process"
   },
   new: {
     icon: Zap,
-    className: "bg-warning text-warning-foreground hover:bg-warning",
+    className: "bg-warning-soft text-warning-soft-foreground",
     label: "New"
   },
   general: {
     icon: AlertCircle,
-    className: "bg-muted text-muted-foreground hover:bg-muted",
+    className: "bg-muted text-muted-foreground",
     label: "General"
   }
 };
