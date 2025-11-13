@@ -58,14 +58,26 @@ export default function Navbar() {
                 </div>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" className="w-80">
+                <DropdownMenuItem data-testid="menu-item-reporting">
+                  Reporting
+                </DropdownMenuItem>
+                <DropdownMenuItem data-testid="menu-item-business">
+                  Business
+                </DropdownMenuItem>
+                <DropdownMenuItem data-testid="menu-item-accounting">
+                  Accounting
+                </DropdownMenuItem>
+                <DropdownMenuItem data-testid="menu-item-production">
+                  Production
+                </DropdownMenuItem>
+                <DropdownMenuItem data-testid="menu-item-quality-control">
+                  Quality Control
+                </DropdownMenuItem>
                 <DropdownMenuItem data-testid="menu-item-orders">
                   Orders
                 </DropdownMenuItem>
                 <DropdownMenuItem data-testid="menu-item-tasks">
                   Tasks
-                </DropdownMenuItem>
-                <DropdownMenuItem data-testid="menu-item-reports">
-                  Reports
                 </DropdownMenuItem>
                 <DropdownMenuItem data-testid="menu-item-inventory">
                   Inventory

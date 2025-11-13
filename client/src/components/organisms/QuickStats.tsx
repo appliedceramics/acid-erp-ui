@@ -63,6 +63,7 @@ function StatCard({ label, value, trend, iconName, iconColor, gradientColor }: S
 
 export default function QuickStats() {
   const [managerOpen, setManagerOpen] = useState(false);
+  const [isCollapsed, setIsCollapsed] = useState(false);
   
   const { data: stats = [], isLoading, refetch } = useQuery<QuickStat[]>({
     queryKey: ["/api/quick-stats"],
@@ -70,11 +71,16 @@ export default function QuickStats() {
 
   if (isLoading) {
     return (
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3" data-testid="section-quick-stats">
-        <div className="h-24 bg-card rounded-xl animate-pulse" />
-        <div className="h-24 bg-card rounded-xl animate-pulse" />
-        <div className="h-24 bg-card rounded-xl animate-pulse" />
-        <div className="h-24 bg-card rounded-xl animate-pulse" />
+      <div className="space-y-3">
+        <div className="flex items-center justify-between">
+          <h2 className="text-sm font-semibold text-muted-foreground">Quick Stats</h2>
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3" data-testid="section-quick-stats">
+          <div className="h-24 bg-card rounded-xl animate-pulse" />
+          <div className="h-24 bg-card rounded-xl animate-pulse" />
+          <div className="h-24 bg-card rounded-xl animate-pulse" />
+          <div className="h-24 bg-card rounded-xl animate-pulse" />
+        </div>
       </div>
     );
   }
@@ -83,7 +89,21 @@ export default function QuickStats() {
     <>
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-muted-foreground">Quick Stats</h2>
+          <Button
+            variant="ghost"
+            onClick={() => setIsCollapsed(!isCollapsed)}
+            className="flex items-center gap-2 hover-elevate px-2"
+            data-testid="button-toggle-quick-stats"
+            aria-expanded={!isCollapsed}
+            aria-label={isCollapsed ? "Expand Quick Stats" : "Collapse Quick Stats"}
+          >
+            <h2 className="text-sm font-semibold text-muted-foreground">Quick Stats</h2>
+            {isCollapsed ? (
+              <LucideIcons.ChevronRight className="h-4 w-4 text-muted-foreground" />
+            ) : (
+              <LucideIcons.ChevronDown className="h-4 w-4 text-muted-foreground" />
+            )}
+          </Button>
           <Button
             variant="ghost"
             size="sm"
@@ -94,19 +114,21 @@ export default function QuickStats() {
             Manage
           </Button>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3" data-testid="section-quick-stats">
-          {stats.map((stat) => (
-            <StatCard
-              key={stat.id}
-              label={stat.label}
-              value={stat.value}
-              trend={stat.trend}
-              iconName={stat.iconName}
-              iconColor={stat.iconColor}
-              gradientColor={stat.gradientColor}
-            />
-          ))}
-        </div>
+        {!isCollapsed && (
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3" data-testid="section-quick-stats">
+            {stats.map((stat) => (
+              <StatCard
+                key={stat.id}
+                label={stat.label}
+                value={stat.value}
+                trend={stat.trend}
+                iconName={stat.iconName}
+                iconColor={stat.iconColor}
+                gradientColor={stat.gradientColor}
+              />
+            ))}
+          </div>
+        )}
       </div>
 
       <QuickStatsManager
