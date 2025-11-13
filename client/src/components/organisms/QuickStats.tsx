@@ -39,7 +39,12 @@ function StatCard({ label, value, trend, iconName, iconColor, gradientColor }: S
     backgroundImage: `linear-gradient(to bottom right, var(--card), var(--card), ${gradientColorMap[gradientColor] || gradientColorMap.primary})`
   };
 
-  const iconColorClass = colorClassMap[iconColor] || colorClassMap.primary;
+  const iconColorClass = iconColor === 'primary' ? 'text-primary' :
+                         iconColor === 'success' ? 'text-success' :
+                         iconColor === 'warning' ? 'text-warning' :
+                         iconColor === 'info' ? 'text-info' :
+                         iconColor === 'destructive' ? 'text-destructive' :
+                         'text-primary';
 
   return (
     <Card className="hover-elevate transition-all" style={gradientStyle}>
@@ -52,8 +57,8 @@ function StatCard({ label, value, trend, iconName, iconColor, gradientColor }: S
               <p className="text-xs text-muted-foreground mt-1">{trend}</p>
             )}
           </div>
-          <div className={`p-3 rounded-md ${iconColorClass}`}>
-            <Icon className="h-5 w-5" />
+          <div>
+            <Icon className={`h-8 w-8 ${iconColorClass}`} />
           </div>
         </div>
       </CardContent>
