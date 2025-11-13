@@ -10,8 +10,15 @@ interface StatCardProps {
 }
 
 function StatCard({ icon: Icon, label, value, trend, color }: StatCardProps) {
+  const getGradient = () => {
+    if (color.includes("info")) return "linear-gradient(to bottom right, var(--card), var(--card), hsl(var(--info) / 0.08))";
+    if (color.includes("success")) return "linear-gradient(to bottom right, var(--card), var(--card), hsl(var(--success) / 0.08))";
+    if (color.includes("warning")) return "linear-gradient(to bottom right, var(--card), var(--card), hsl(var(--warning) / 0.08))";
+    return "linear-gradient(to bottom right, var(--card), var(--card), hsl(var(--primary) / 0.08))";
+  };
+
   return (
-    <Card className="hover-elevate transition-all">
+    <Card className="hover-elevate transition-all" style={{ backgroundImage: getGradient() }}>
       <CardContent className="p-4">
         <div className="flex items-center justify-between gap-3">
           <div className="flex-1">

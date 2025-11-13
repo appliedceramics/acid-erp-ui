@@ -118,12 +118,24 @@ export default function AlertsGrid({ categories = defaultCategories }: AlertsGri
 
       {isSectionExpanded && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
-          {categories.map((category) => {
+          {categories.map((category, index) => {
             const isExpanded = expandedCategories.has(category.title);
             const hasAlerts = category.alerts.length > 0;
             
+            const gradients = [
+              "linear-gradient(to bottom right, var(--card), var(--card), hsl(var(--primary) / 0.08))",
+              "linear-gradient(to bottom right, var(--card), var(--card), hsl(var(--info) / 0.08))",
+              "linear-gradient(to bottom right, var(--card), var(--card), hsl(var(--success) / 0.08))",
+              "linear-gradient(to bottom right, var(--card), var(--card), hsl(var(--warning) / 0.08))",
+            ];
+            const gradientStyle = gradients[index % gradients.length];
+            
             return (
-              <Card key={category.title} data-testid={`card-alert-category-${category.title.toLowerCase().replace(/\s+/g, '-')}`}>
+              <Card 
+                key={category.title}
+                style={{ backgroundImage: gradientStyle }}
+                data-testid={`card-alert-category-${category.title.toLowerCase().replace(/\s+/g, '-')}`}
+              >
                 <CardHeader className="pb-2">
                   <div className="flex items-center justify-between gap-2">
                     <CardTitle className="text-sm font-semibold flex items-center gap-1.5">

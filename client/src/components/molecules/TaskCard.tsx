@@ -20,11 +20,25 @@ export default function TaskCard({
   category,
   onViewClick 
 }: TaskCardProps) {
+  const gradientStyle = 
+    status === "complete" 
+      ? "bg-gradient-to-br from-card via-card to-success/10" 
+      : status === "in-process"
+      ? "bg-gradient-to-br from-card via-card to-info/10"
+      : "bg-gradient-to-br from-card via-card to-warning/10";
+
   return (
     <Card 
-      className="p-3 hover-elevate cursor-pointer transition-all h-full flex flex-col"
+      className={`p-3 hover-elevate cursor-pointer transition-all h-full flex flex-col ${gradientStyle}`}
       data-testid={`card-task-${taskId}`}
       onClick={onViewClick}
+      style={{
+        backgroundImage: status === "complete" 
+          ? "linear-gradient(to bottom right, var(--card), var(--card), hsl(var(--success) / 0.08))"
+          : status === "in-process"
+          ? "linear-gradient(to bottom right, var(--card), var(--card), hsl(var(--info) / 0.08))"
+          : "linear-gradient(to bottom right, var(--card), var(--card), hsl(var(--warning) / 0.08))"
+      }}
     >
       <div className="space-y-2.5 flex-1 flex flex-col">
         <div className="flex items-start justify-between gap-2">
