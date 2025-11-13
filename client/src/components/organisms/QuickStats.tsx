@@ -16,39 +16,31 @@ interface StatCardProps {
   gradientColor: string;
 }
 
-const colorClassMap: Record<string, string> = {
-  primary: "bg-primary/10 text-primary",
-  success: "bg-success/10 text-success",
-  warning: "bg-warning/10 text-warning",
-  info: "bg-info/10 text-info",
-  destructive: "bg-destructive/10 text-destructive"
+const cardBackgroundMap: Record<string, string> = {
+  primary: "bg-primary/10",
+  success: "bg-success/10",
+  warning: "bg-warning/10",
+  info: "bg-info/10",
+  destructive: "bg-destructive/10"
 };
 
-const gradientColorMap: Record<string, string> = {
-  primary: "hsl(var(--primary) / 0.08)",
-  success: "hsl(var(--success) / 0.08)",
-  warning: "hsl(var(--warning) / 0.08)",
-  info: "hsl(var(--info) / 0.08)",
-  destructive: "hsl(var(--destructive) / 0.08)"
+const iconColorMap: Record<string, string> = {
+  primary: "text-primary",
+  success: "text-success",
+  warning: "text-warning",
+  info: "text-info",
+  destructive: "text-destructive"
 };
 
 function StatCard({ label, value, trend, iconName, iconColor, gradientColor }: StatCardProps) {
   const Icon = (LucideIcons as any)[iconName] || LucideIcons.HelpCircle;
   
-  const gradientStyle = {
-    backgroundImage: `linear-gradient(to bottom right, var(--card), var(--card), ${gradientColorMap[gradientColor] || gradientColorMap.primary})`
-  };
-
-  const iconColorClass = iconColor === 'primary' ? 'text-primary' :
-                         iconColor === 'success' ? 'text-success' :
-                         iconColor === 'warning' ? 'text-warning' :
-                         iconColor === 'info' ? 'text-info' :
-                         iconColor === 'destructive' ? 'text-destructive' :
-                         'text-primary';
+  const cardBgClass = cardBackgroundMap[gradientColor] || cardBackgroundMap.primary;
+  const iconColorClass = iconColorMap[iconColor] || iconColorMap.primary;
 
   return (
-    <Card className="hover-elevate transition-all bg-transparent" style={gradientStyle}>
-      <CardContent className="p-4 bg-transparent">
+    <Card className={`hover-elevate transition-all ${cardBgClass}`}>
+      <CardContent className="p-4">
         <div className="flex items-center justify-between gap-3">
           <div className="flex-1">
             <p className="text-xs text-muted-foreground mb-1">{label}</p>
@@ -57,8 +49,8 @@ function StatCard({ label, value, trend, iconName, iconColor, gradientColor }: S
               <p className="text-xs text-muted-foreground mt-1">{trend}</p>
             )}
           </div>
-          <div className="opacity-40">
-            <Icon className={`h-10 w-10 ${iconColorClass}`} />
+          <div className="opacity-30">
+            <Icon className={`h-12 w-12 ${iconColorClass}`} />
           </div>
         </div>
       </CardContent>
