@@ -1,4 +1,4 @@
-import { users, quickStats, type User, type InsertUser, type QuickStat, type InsertQuickStat } from "@shared/schema";
+import { users, quickStats, quickLinks, type User, type InsertUser, type QuickStat, type InsertQuickStat, type QuickLink, type InsertQuickLink } from "@shared/schema";
 import { db } from "./db";
 import { eq } from "drizzle-orm";
 
@@ -13,6 +13,13 @@ export interface IStorage {
   updateQuickStat(id: string, stat: Partial<InsertQuickStat>): Promise<QuickStat | undefined>;
   deleteQuickStat(id: string): Promise<boolean>;
   reorderQuickStats(ids: string[]): Promise<QuickStat[]>;
+  
+  getAllQuickLinks(): Promise<QuickLink[]>;
+  getQuickLink(id: string): Promise<QuickLink | undefined>;
+  createQuickLink(link: InsertQuickLink): Promise<QuickLink>;
+  updateQuickLink(id: string, link: Partial<InsertQuickLink>): Promise<QuickLink | undefined>;
+  deleteQuickLink(id: string): Promise<boolean>;
+  reorderQuickLinks(ids: string[]): Promise<QuickLink[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -74,6 +81,48 @@ export class DatabaseStorage implements IStorage {
         .where(eq(quickStats.id, ids[i]));
     }
     return this.getAllQuickStats();
+  }
+
+  async getAllQuickLinks(): Promise<QuickLink[]> {
+    const links = await db.select().from(quickLinks).orderBy(quickLinks.order);
+    return links;
+  }
+
+  async getQuickLink(id: string): Promise<QuickLink | undefined> {
+    const [link] = await db.select().from(quickLinks).where(eq(quickLinks.id, id));
+    return link || undefined;
+  }
+
+  async createQuickLink(insertLink: InsertQuickLink): Promise<QuickLink> {
+    const [link] = await db
+      .insert(quickLinks)
+      .values(insertLink)
+      .returning();
+    return link;
+  }
+
+  async updateQuickLink(id: string, updates: Partial<InsertQuickLink>): Promise<QuickLink | undefined> {
+    const [updated] = await db
+      .update(quickLinks)
+      .set(updates)
+      .where(eq(quickLinks.id, id))
+      .returning();
+    return updated || undefined;
+  }
+
+  async deleteQuickLink(id: string): Promise<boolean> {
+    const result = await db.delete(quickLinks).where(eq(quickLinks.id, id));
+    return result.rowCount !== null && result.rowCount > 0;
+  }
+
+  async reorderQuickLinks(ids: string[]): Promise<QuickLink[]> {
+    for (let i = 0; i < ids.length; i++) {
+      await db
+        .update(quickLinks)
+        .set({ order: i })
+        .where(eq(quickLinks.id, ids[i]));
+    }
+    return this.getAllQuickLinks();
   }
 }
 
