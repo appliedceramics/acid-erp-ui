@@ -4,7 +4,12 @@ import {
   HelpCircle, 
   Home, 
   Calendar,
-  Menu
+  Menu,
+  BarChart3,
+  Briefcase,
+  Calculator,
+  Factory,
+  ShieldCheck
 } from "lucide-react";
 import ThemeToggle from "@/components/atoms/ThemeToggle";
 import logoImage from "@assets/ACI_LOGO-400-png_1763027135425.png";
@@ -47,6 +52,7 @@ export default function Navbar() {
                 data-testid="button-nav-reporting"
               >
                 <Link href="/reporting">
+                  <BarChart3 className="h-4 w-4 mr-1.5" />
                   Reporting
                 </Link>
               </Button>
@@ -57,6 +63,7 @@ export default function Navbar() {
                 data-testid="button-nav-business"
               >
                 <Link href="/business">
+                  <Briefcase className="h-4 w-4 mr-1.5" />
                   Business
                 </Link>
               </Button>
@@ -67,6 +74,7 @@ export default function Navbar() {
                 data-testid="button-nav-accounting"
               >
                 <Link href="/accounting">
+                  <Calculator className="h-4 w-4 mr-1.5" />
                   Accounting
                 </Link>
               </Button>
@@ -77,6 +85,7 @@ export default function Navbar() {
                 data-testid="button-nav-production"
               >
                 <Link href="/production">
+                  <Factory className="h-4 w-4 mr-1.5" />
                   Production
                 </Link>
               </Button>
@@ -87,6 +96,7 @@ export default function Navbar() {
                 data-testid="button-nav-quality-control"
               >
                 <Link href="/quality-control">
+                  <ShieldCheck className="h-4 w-4 mr-1.5" />
                   Quality Control
                 </Link>
               </Button>
@@ -140,26 +150,31 @@ export default function Navbar() {
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild data-testid="mobile-menu-reporting">
                     <Link href="/reporting">
+                      <BarChart3 className="h-4 w-4 mr-2" />
                       Reporting
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild data-testid="mobile-menu-business">
                     <Link href="/business">
+                      <Briefcase className="h-4 w-4 mr-2" />
                       Business
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild data-testid="mobile-menu-accounting">
                     <Link href="/accounting">
+                      <Calculator className="h-4 w-4 mr-2" />
                       Accounting
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild data-testid="mobile-menu-production">
                     <Link href="/production">
+                      <Factory className="h-4 w-4 mr-2" />
                       Production
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild data-testid="mobile-menu-quality-control">
                     <Link href="/quality-control">
+                      <ShieldCheck className="h-4 w-4 mr-2" />
                       Quality Control
                     </Link>
                   </DropdownMenuItem>
