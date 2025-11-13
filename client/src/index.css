@@ -28,7 +28,7 @@
   --popover: 0 0% 92%;
   --popover-foreground: 0 0% 10%;
   --popover-border: 0 0% 86%;
-  --primary: 207 90% 54%;
+  --primary: 207 88% 36%;
   --primary-foreground: 0 0% 100%;
   --secondary: 0 0% 86%;
   --secondary-foreground: 0 0% 10%;
@@ -51,7 +51,7 @@
   --info-soft: 196 70% 88%;
   --info-soft-foreground: 196 65% 30%;
   --input: 0 0% 87.5%;
-  --ring: 207 90% 54%;
+  --ring: 207 88% 36%;
   --chart-1: 211 85% 35%;
   --chart-2: 142 71% 35%;
   --chart-3: 262 52% 42%;
@@ -126,7 +126,7 @@
   --popover: 0 0% 14%;
   --popover-foreground: 0 0% 95%;
   --popover-border: 0 0% 18%;
-  --primary: 207 90% 54%;
+  --primary: 207 88% 40%;
   --primary-foreground: 0 0% 100%;
   --secondary: 0 0% 18%;
   --secondary-foreground: 0 0% 95%;
@@ -149,7 +149,7 @@
   --info-soft: 196 40% 32%;
   --info-soft-foreground: 196 65% 82%;
   --input: 0 0% 28%;
-  --ring: 207 90% 54%;
+  --ring: 207 88% 40%;
   --chart-1: 211 85% 65%;
   --chart-2: 142 71% 65%;
   --chart-3: 262 52% 65%;
