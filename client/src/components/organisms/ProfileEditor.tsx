@@ -282,7 +282,7 @@ export default function ProfileEditor({ open, onOpenChange }: ProfileEditorProps
                   control={form.control}
                   name="mobileCountryCode"
                   render={({ field }) => (
-                    <FormItem className="w-[140px]">
+                    <FormItem className="w-[180px]">
                       <Select
                         onValueChange={field.onChange}
                         defaultValue={field.value}
@@ -293,8 +293,8 @@ export default function ProfileEditor({ open, onOpenChange }: ProfileEditorProps
                             <SelectValue>
                               {selectedCountry && (
                                 <span className="flex items-center gap-1.5">
-                                  <span className="text-xs">{selectedCountry.code}</span>
-                                  <span className="text-xs">{selectedCountry.dialCode}</span>
+                                  <span className="font-medium">{selectedCountry.code}</span>
+                                  <span className="text-muted-foreground">{selectedCountry.dialCode}</span>
                                 </span>
                               )}
                             </SelectValue>
@@ -308,9 +308,9 @@ export default function ProfileEditor({ open, onOpenChange }: ProfileEditorProps
                               data-testid={`option-country-${country.code}`}
                             >
                               <span className="flex items-center gap-2">
-                                <span className="text-xs font-medium">{country.code}</span>
-                                <span className="text-sm">{country.name}</span>
-                                <span className="text-xs text-muted-foreground">
+                                <span className="font-medium min-w-[2rem]">{country.code}</span>
+                                <span>{country.name}</span>
+                                <span className="text-muted-foreground">
                                   {country.dialCode}
                                 </span>
                               </span>
@@ -328,11 +328,17 @@ export default function ProfileEditor({ open, onOpenChange }: ProfileEditorProps
                   render={({ field }) => (
                     <FormItem className="flex-1">
                       <FormControl>
-                        <Input
-                          placeholder="1234567890"
-                          {...field}
-                          data-testid="input-mobile-number"
-                        />
+                        <div className="relative">
+                          <div className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground font-medium">
+                            {selectedCountry?.dialCode}
+                          </div>
+                          <Input
+                            placeholder="1234567890"
+                            className="pl-16"
+                            {...field}
+                            data-testid="input-mobile-number"
+                          />
+                        </div>
                       </FormControl>
                       <FormMessage />
                     </FormItem>
