@@ -1011,16 +1011,75 @@ export default function Navbar() {
                     Accounting
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="start" className="w-48">
-                  <DropdownMenuItem data-testid="submenu-accounting-receivable">
-                    Accounts Receivable
-                  </DropdownMenuItem>
-                  <DropdownMenuItem data-testid="submenu-accounting-payable">
-                    Accounts Payable
-                  </DropdownMenuItem>
-                  <DropdownMenuItem data-testid="submenu-accounting-ledger">
-                    General Ledger
-                  </DropdownMenuItem>
+                <DropdownMenuContent align="start" className="w-64">
+                  {/* Account Receivables Submenu */}
+                  <DropdownMenuSub>
+                    <DropdownMenuSubTrigger data-testid="submenu-accounting-receivable">
+                      Account Receivables
+                    </DropdownMenuSubTrigger>
+                    <DropdownMenuSubContent className="w-64">
+                      {/* Enter Invoice Nested Submenu */}
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger data-testid="submenu-ar-enter-invoice">
+                          Enter Invoice
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent className="w-64">
+                          <DropdownMenuItem data-testid="submenu-invoice-based-on-so">
+                            Enter Invoice based on SO
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-invoice-without-so">
+                            Enter Invoice without SO
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-invoice-credit-memo">
+                            Enter Credit Memo
+                          </DropdownMenuItem>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
+                      
+                      <DropdownMenuItem data-testid="submenu-ar-change-void">
+                        Change/Void Invoices and CMs
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-ar-view-print">
+                        View/Print Invoices and CMs
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-ar-waiting-zone">
+                        AR Waiting Zone
+                      </DropdownMenuItem>
+                      
+                      {/* Pro Forma Invoices Nested Submenu */}
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger data-testid="submenu-ar-proforma">
+                          Pro Forma Invoices
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent className="w-60">
+                          <DropdownMenuItem data-testid="submenu-proforma-create">
+                            Create New ProForma
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-proforma-list">
+                            ProForma Invoices
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-proforma-company">
+                            Company List
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-proforma-manual">
+                            Manual ProForma Invoices
+                          </DropdownMenuItem>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
+                    </DropdownMenuSubContent>
+                  </DropdownMenuSub>
+                  
+                  {/* General Ledger Submenu */}
+                  <DropdownMenuSub>
+                    <DropdownMenuSubTrigger data-testid="submenu-accounting-ledger">
+                      General Ledger
+                    </DropdownMenuSubTrigger>
+                    <DropdownMenuSubContent className="w-56">
+                      <DropdownMenuItem data-testid="submenu-gl-system-currencies">
+                        System Currencies
+                      </DropdownMenuItem>
+                    </DropdownMenuSubContent>
+                  </DropdownMenuSub>
                 </DropdownMenuContent>
               </DropdownMenu>
 
