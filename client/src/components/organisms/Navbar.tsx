@@ -275,9 +275,123 @@ export default function Navbar() {
                     </DropdownMenuSubContent>
                   </DropdownMenuSub>
                   
-                  <DropdownMenuItem data-testid="submenu-reporting-sales">
-                    Sales
-                  </DropdownMenuItem>
+                  {/* Sales Submenu */}
+                  <DropdownMenuSub>
+                    <DropdownMenuSubTrigger data-testid="submenu-reporting-sales">
+                      Sales
+                    </DropdownMenuSubTrigger>
+                    <DropdownMenuSubContent className="w-72">
+                      <DropdownMenuItem data-testid="submenu-open-order-amounts">
+                        Open Order Amounts
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-po-status">
+                        PO Status
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-so-status">
+                        SO Status
+                      </DropdownMenuItem>
+                      
+                      {/* Top Revenue Nested Submenu */}
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger data-testid="submenu-top-revenue">
+                          Top Revenue
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent className="w-48">
+                          <DropdownMenuItem data-testid="submenu-revenue-summary">
+                            Summary
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-revenue-detail">
+                            Detail
+                          </DropdownMenuItem>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
+                      
+                      <DropdownMenuItem data-testid="submenu-new-orders-customer">
+                        New Orders from Customer for Period
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-all-orders-customer">
+                        All Orders from customer
+                      </DropdownMenuItem>
+                      
+                      {/* Transactions Nested Submenu */}
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger data-testid="submenu-transactions">
+                          Transactions
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent className="w-48">
+                          <DropdownMenuItem data-testid="submenu-transactions-summary">
+                            Summary
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-transactions-detail">
+                            Detail
+                          </DropdownMenuItem>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
+                      
+                      {/* Shipments Nested Submenu */}
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger data-testid="submenu-shipments">
+                          Shipments
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent className="w-52">
+                          <DropdownMenuItem data-testid="submenu-shipments-summary">
+                            Summary
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-shipments-detail">
+                            Detail
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-produced-shipments">
+                            Produced shipments
+                          </DropdownMenuItem>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
+                      
+                      {/* Orders by Sales Person Nested Submenu */}
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger data-testid="submenu-orders-salesperson">
+                          Orders by Sales Person
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent className="w-48">
+                          <DropdownMenuItem data-testid="submenu-salesperson-detail">
+                            Detail
+                          </DropdownMenuItem>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
+                      
+                      {/* Customer File Report Nested Submenu */}
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger data-testid="submenu-customer-file">
+                          Customer File Report
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent className="w-48">
+                          <DropdownMenuItem data-testid="submenu-customer-summary">
+                            Summary
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-customer-detail">
+                            Detail
+                          </DropdownMenuItem>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
+                      
+                      {/* Inventory reports Nested Submenu */}
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger data-testid="submenu-inventory-reports">
+                          Inventory reports
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent className="w-56">
+                          <DropdownMenuItem data-testid="submenu-inventory-file">
+                            Inventory File
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-inventory-onhand">
+                            Inventory On Hand
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-recommended-reorders">
+                            Recommended Reorders
+                          </DropdownMenuItem>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
+                    </DropdownMenuSubContent>
+                  </DropdownMenuSub>
                   <DropdownMenuItem data-testid="submenu-reporting-purchasing">
                     Purchasing
                   </DropdownMenuItem>
