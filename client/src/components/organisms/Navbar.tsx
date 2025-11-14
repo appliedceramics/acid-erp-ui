@@ -436,9 +436,166 @@ export default function Navbar() {
                       </DropdownMenuItem>
                     </DropdownMenuSubContent>
                   </DropdownMenuSub>
-                  <DropdownMenuItem data-testid="submenu-reporting-accounting">
-                    Accounting
-                  </DropdownMenuItem>
+                  {/* Accounting Submenu */}
+                  <DropdownMenuSub>
+                    <DropdownMenuSubTrigger data-testid="submenu-reporting-accounting">
+                      Accounting
+                    </DropdownMenuSubTrigger>
+                    <DropdownMenuSubContent className="w-56">
+                      {/* Accounts Payables Nested Submenu */}
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger data-testid="submenu-accounts-payables">
+                          Accounts Payables
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent className="w-64">
+                          <DropdownMenuItem data-testid="submenu-print-master-ap">
+                            Print Master AP Journal
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-invoice-register">
+                            Invoice Register
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-current-invoice-register">
+                            Current Invoice Register
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-check-register">
+                            Check Register
+                          </DropdownMenuItem>
+                          
+                          {/* Status Reports Nested Submenu */}
+                          <DropdownMenuSub>
+                            <DropdownMenuSubTrigger data-testid="submenu-status-reports">
+                              Status Reports
+                            </DropdownMenuSubTrigger>
+                            <DropdownMenuSubContent className="w-52">
+                              {/* Aged Payables Nested Submenu */}
+                              <DropdownMenuSub>
+                                <DropdownMenuSubTrigger data-testid="submenu-aged-payables">
+                                  Aged Payables
+                                </DropdownMenuSubTrigger>
+                                <DropdownMenuSubContent className="w-48">
+                                  <DropdownMenuItem data-testid="submenu-aged-payables-summary">
+                                    Summary
+                                  </DropdownMenuItem>
+                                  <DropdownMenuItem data-testid="submenu-aged-payables-detail">
+                                    Detail
+                                  </DropdownMenuItem>
+                                </DropdownMenuSubContent>
+                              </DropdownMenuSub>
+                              
+                              <DropdownMenuItem data-testid="submenu-approved-to-pay">
+                                Approved To Pay
+                              </DropdownMenuItem>
+                              <DropdownMenuItem data-testid="submenu-discount">
+                                Discount
+                              </DropdownMenuItem>
+                            </DropdownMenuSubContent>
+                          </DropdownMenuSub>
+                          
+                          <DropdownMenuItem data-testid="submenu-selected-ap-journal">
+                            Selected AP Journal
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-apply-debit-log">
+                            Apply Debit Log
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-vendors-subject-1099">
+                            Vendors Subject 1099
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-non-ap-payments">
+                            Non-AP Payments Register
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-ap-balance-control">
+                            A/P Balance Control Card
+                          </DropdownMenuItem>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
+                      
+                      {/* Accounts Receivables Nested Submenu */}
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger data-testid="submenu-accounts-receivables">
+                          Accounts Receivables
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent className="w-72">
+                          {/* Invoice Reports Nested Submenu */}
+                          <DropdownMenuSub>
+                            <DropdownMenuSubTrigger data-testid="submenu-invoice-reports">
+                              Invoice Reports
+                            </DropdownMenuSubTrigger>
+                            <DropdownMenuSubContent className="w-64">
+                              <DropdownMenuItem data-testid="submenu-invoice-register-summary">
+                                Invoice Register Summary
+                              </DropdownMenuItem>
+                              <DropdownMenuItem data-testid="submenu-invoice-register-detail">
+                                Invoice Register Detail
+                              </DropdownMenuItem>
+                              <DropdownMenuItem data-testid="submenu-invoice-applications-summary">
+                                Invoice Applications Summary
+                              </DropdownMenuItem>
+                              <DropdownMenuItem data-testid="submenu-invoice-applications-detail">
+                                Invoice Applications Detail
+                              </DropdownMenuItem>
+                            </DropdownMenuSubContent>
+                          </DropdownMenuSub>
+                          
+                          {/* Cash Receipts Reports Nested Submenu */}
+                          <DropdownMenuSub>
+                            <DropdownMenuSubTrigger data-testid="submenu-cash-receipts-reports">
+                              Cash Receipts Reports
+                            </DropdownMenuSubTrigger>
+                            <DropdownMenuSubContent className="w-72">
+                              <DropdownMenuItem data-testid="submenu-cash-receipts-register-summary">
+                                Cash Receipts Register Summary
+                              </DropdownMenuItem>
+                              <DropdownMenuItem data-testid="submenu-cash-receipts-register-detail">
+                                Cash Receipts Register Detail
+                              </DropdownMenuItem>
+                              <DropdownMenuItem data-testid="submenu-cash-credit-applications-summary">
+                                Cash/Credit Applications Summary
+                              </DropdownMenuItem>
+                              <DropdownMenuItem data-testid="submenu-cash-credit-applications-detail">
+                                Cash/Credit Applications Detail
+                              </DropdownMenuItem>
+                            </DropdownMenuSubContent>
+                          </DropdownMenuSub>
+                          
+                          {/* Open Receivables Aging Nested Submenu */}
+                          <DropdownMenuSub>
+                            <DropdownMenuSubTrigger data-testid="submenu-open-receivables-aging">
+                              Open Receivables Aging
+                            </DropdownMenuSubTrigger>
+                            <DropdownMenuSubContent className="w-80">
+                              <DropdownMenuItem data-testid="submenu-open-receivables-aging-summary">
+                                Open Receivables Aging Summary
+                              </DropdownMenuItem>
+                              <DropdownMenuItem data-testid="submenu-open-receivables-aging-detail">
+                                Open Receivables Aging Detail
+                              </DropdownMenuItem>
+                              <DropdownMenuItem data-testid="submenu-open-receivables-selected-companies">
+                                Open Receivables Aging for selected Companies
+                              </DropdownMenuItem>
+                              <DropdownMenuItem data-testid="submenu-open-receivables-multi-currency">
+                                Open Receivables Aging Multi-Currency
+                              </DropdownMenuItem>
+                            </DropdownMenuSubContent>
+                          </DropdownMenuSub>
+                          
+                          {/* A/R Journal Nested Submenu */}
+                          <DropdownMenuSub>
+                            <DropdownMenuSubTrigger data-testid="submenu-ar-journal">
+                              A/R Journal
+                            </DropdownMenuSubTrigger>
+                            <DropdownMenuSubContent className="w-56">
+                              <DropdownMenuItem data-testid="submenu-ar-journal-summary">
+                                A/R Journal (Summary)
+                              </DropdownMenuItem>
+                              <DropdownMenuItem data-testid="submenu-ar-journal-detail">
+                                A/R Journal (Detail)
+                              </DropdownMenuItem>
+                            </DropdownMenuSubContent>
+                          </DropdownMenuSub>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
+                    </DropdownMenuSubContent>
+                  </DropdownMenuSub>
                   <DropdownMenuItem data-testid="submenu-reporting-production">
                     Production
                   </DropdownMenuItem>
