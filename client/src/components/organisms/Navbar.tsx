@@ -182,12 +182,14 @@ export default function Navbar() {
                   </DropdownMenuLabel>
                   <DropdownMenuItem className="px-3 py-2 rounded-lg hover-elevate active-elevate-2 flex items-center gap-3 group" data-testid="menu-help-desk">
                     <div className="h-6 w-6 shrink-0 flex items-center justify-center">
-                      <img
-                        src={helpDeskLogo}
-                        alt="OngoingIT Help Desk"
-                        className="h-5 w-5 object-contain transition-all duration-200 ease-out grayscale contrast-105 brightness-95 group-hover:grayscale-0 group-hover:brightness-102 group-hover:scale-105"
-                        data-testid="img-helpdesk-utilities-logo"
-                      />
+                      <span className="logo-chip inline-flex items-center justify-center">
+                        <img
+                          src={helpDeskLogo}
+                          alt="OngoingIT Help Desk"
+                          className="h-5 w-5 object-contain"
+                          data-testid="img-helpdesk-utilities-logo"
+                        />
+                      </span>
                     </div>
                     <span>Help Desk</span>
                   </DropdownMenuItem>
@@ -1579,12 +1581,14 @@ export default function Navbar() {
                     aria-label="Help Desk"
                     data-testid="button-help-desk"
                   >
-                    <img
-                      src={helpDeskLogo}
-                      alt=""
-                      className="h-4 w-4 object-contain"
-                      data-testid="img-helpdesk-logo"
-                    />
+                    <span className="logo-chip">
+                      <img
+                        src={helpDeskLogo}
+                        alt=""
+                        className="h-4 w-4 object-contain"
+                        data-testid="img-helpdesk-logo"
+                      />
+                    </span>
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent>

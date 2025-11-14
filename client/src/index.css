@@ -401,4 +401,58 @@
       0 2px 4px 0 rgb(0 0 0 / 0.08),
       0 0 20px 0 hsl(var(--feature-icon-hover) / 0.4);
   }
+  
+  /* Logo chip for better dark mode visibility */
+  .logo-chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: all 200ms ease-out;
+  }
+  
+  /* Disable Radix dropdown menu item pseudo-element overlay on logo chip */
+  .logo-chip::before {
+    display: none !important;
+  }
+  
+  /* Light mode: transparent background, grayscale filter */
+  .logo-chip img {
+    filter: grayscale(100%) brightness(0.9) drop-shadow(0 1px 1px rgb(0 0 0 / 0.2));
+    transition: filter 200ms ease-out;
+  }
+  
+  /* Dark mode: lighter background chip for contrast */
+  .dark .logo-chip {
+    background: linear-gradient(135deg, hsl(0 0% 36%), hsl(0 0% 42%));
+    border: 1px solid hsl(0 0% 48% / 0.5);
+    padding: 3px;
+  }
+  
+  .dark .logo-chip img {
+    filter: brightness(1.45) contrast(0.9) drop-shadow(0 1px 1px rgb(255 255 255 / 0.1)) !important;
+  }
+  
+  /* Hover states */
+  .btn-feature:hover .logo-chip img,
+  .group:hover .logo-chip img {
+    filter: grayscale(0%) brightness(1.05) drop-shadow(0 1px 2px rgb(0 0 0 / 0.15)) !important;
+  }
+  
+  .dark .btn-feature:hover .logo-chip img,
+  .dark .group:hover .logo-chip img {
+    filter: brightness(1.6) contrast(1.05) drop-shadow(0 1px 2px rgb(255 255 255 / 0.2)) !important;
+  }
+  
+  /* Active states */
+  .btn-feature:active .logo-chip img,
+  .group:active .logo-chip img {
+    filter: grayscale(0%) brightness(1.1) drop-shadow(0 1px 2px rgb(0 0 0 / 0.15)) !important;
+  }
+  
+  .dark .btn-feature:active .logo-chip img,
+  .dark .group:active .logo-chip img {
+    filter: brightness(1.7) contrast(1.1) drop-shadow(0 1px 2px rgb(255 255 255 / 0.25)) !important;
+  }
 }
