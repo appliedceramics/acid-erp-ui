@@ -1260,9 +1260,26 @@ export default function Navbar() {
                         </DropdownMenuSubContent>
                       </DropdownMenuSub>
                       
-                      <DropdownMenuItem data-testid="submenu-mfg-kiln-runner">
-                        Kiln Runner
-                      </DropdownMenuItem>
+                      {/* KilnRunner Nested Submenu */}
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger data-testid="submenu-mfg-kilnrunner">
+                          KilnRunner
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent className="w-48">
+                          <DropdownMenuItem data-testid="submenu-kilnrunner-catalog">
+                            Kiln Catalog
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-kilnrunner-parameters">
+                            Parameters
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-kilnrunner-firing-logs">
+                            Firing Logs
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-kilnrunner-lost-reasons">
+                            Lost Reasons
+                          </DropdownMenuItem>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
                     </DropdownMenuSubContent>
                   </DropdownMenuSub>
                   
