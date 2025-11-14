@@ -596,9 +596,47 @@ export default function Navbar() {
                       </DropdownMenuSub>
                     </DropdownMenuSubContent>
                   </DropdownMenuSub>
-                  <DropdownMenuItem data-testid="submenu-reporting-production">
-                    Production
-                  </DropdownMenuItem>
+                  {/* Production Submenu */}
+                  <DropdownMenuSub>
+                    <DropdownMenuSubTrigger data-testid="submenu-reporting-production">
+                      Production
+                    </DropdownMenuSubTrigger>
+                    <DropdownMenuSubContent className="w-56">
+                      <DropdownMenuItem data-testid="submenu-performance-reports">
+                        Performance Reports
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-traveler-operations">
+                        Traveler Operations
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-scan-time-report">
+                        Scan Time report
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-scan-analyzer">
+                        Scan Analyzer
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-travelers-log">
+                        Travelers Log
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-travelers-change-log">
+                        Travelers Change Log
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-travelers-scan-log">
+                        Travelers Scan Log
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-traveler-material-codes">
+                        Traveler Material Codes
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-timer-per-traveler">
+                        Timer per Traveler
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-op-scan-count">
+                        Op Scan Count
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-station-throughput">
+                        Station Throughput
+                      </DropdownMenuItem>
+                    </DropdownMenuSubContent>
+                  </DropdownMenuSub>
                 </DropdownMenuContent>
               </DropdownMenu>
 
