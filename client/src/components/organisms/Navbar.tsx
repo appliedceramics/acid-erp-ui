@@ -392,9 +392,50 @@ export default function Navbar() {
                       </DropdownMenuSub>
                     </DropdownMenuSubContent>
                   </DropdownMenuSub>
-                  <DropdownMenuItem data-testid="submenu-reporting-purchasing">
-                    Purchasing
-                  </DropdownMenuItem>
+                  {/* Purchasing Submenu */}
+                  <DropdownMenuSub>
+                    <DropdownMenuSubTrigger data-testid="submenu-reporting-purchasing">
+                      Purchasing
+                    </DropdownMenuSubTrigger>
+                    <DropdownMenuSubContent className="w-56">
+                      {/* Receipts Nested Submenu */}
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger data-testid="submenu-receipts">
+                          Receipts
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent className="w-48">
+                          <DropdownMenuItem data-testid="submenu-receipts-summary">
+                            Summary
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-receipts-detail">
+                            Detail
+                          </DropdownMenuItem>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
+                      
+                      {/* Open Orders Nested Submenu */}
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger data-testid="submenu-open-orders">
+                          Open Orders
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent className="w-48">
+                          <DropdownMenuItem data-testid="submenu-open-orders-summary">
+                            Summary
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-open-orders-detail">
+                            Detail
+                          </DropdownMenuItem>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
+                      
+                      <DropdownMenuItem data-testid="submenu-vendor-file">
+                        Vendor File
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-qty-material-code">
+                        Qty vs Material Code
+                      </DropdownMenuItem>
+                    </DropdownMenuSubContent>
+                  </DropdownMenuSub>
                   <DropdownMenuItem data-testid="submenu-reporting-accounting">
                     Accounting
                   </DropdownMenuItem>
