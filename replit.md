@@ -196,10 +196,24 @@ server/
    - Search menu with dropdown
    - Company directory, Help Desk, Change Date buttons
    - Responsive mobile menu
-8. **Tightened layout** - Reduced spacing for more information-dense design
-9. **Added Quick Stats** panel showing real-time metrics
-10. **Enhanced QuickActions** bar with search and action buttons
-11. **Refined color palette**:
+   
+8. **Premium Feature Button Styling** (Nov 14):
+   - Created `.btn-feature` utility class for distinctive premium controls
+   - Applied to Resources and Dashboard buttons for visual prominence
+   - **Design System**:
+     - Gradient background: Linear gradient (135deg) from primary blue to info teal
+     - Glass border: Semi-transparent border with dual-layer inset glow
+     - Glow effect: Base 8px spread, intensifies to 16px on hover, 20px on focus
+     - Micro-interactions: Smooth 200ms transitions, subtle lift (-1px) on hover
+     - Icon styling: White color with drop-shadow for depth
+   - **Dark Mode Adaptation**: Brighter colors (L=45-65%) vs light mode (L=36-50%) for contrast
+   - **Accessibility**: Full aria-label support, keyboard navigation, proper focus states
+   - **Design Tokens**: Dedicated CSS variables for surface gradient, border, glow, and icon colors
+   
+9. **Tightened layout** - Reduced spacing for more information-dense design
+10. **Added Quick Stats** panel showing real-time metrics
+11. **Enhanced QuickActions** bar with search and action buttons
+12. **Refined color palette**:
    - Primary blue darkened to L=36% (light) / L=40% (dark) for better contrast
    - Info color changed to distinct teal/cyan (hue 196) to differentiate from primary blue
    - 19 lightness units separation between primary and info for clear visual distinction
