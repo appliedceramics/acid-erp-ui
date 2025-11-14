@@ -1283,9 +1283,131 @@ export default function Navbar() {
                     </DropdownMenuSubContent>
                   </DropdownMenuSub>
                   
-                  <DropdownMenuItem data-testid="submenu-production-shipping">
-                    Shipping
-                  </DropdownMenuItem>
+                  {/* Shipping Submenu */}
+                  <DropdownMenuSub>
+                    <DropdownMenuSubTrigger data-testid="submenu-production-shipping">
+                      Shipping
+                    </DropdownMenuSubTrigger>
+                    <DropdownMenuSubContent className="w-64">
+                      <DropdownMenuItem data-testid="submenu-shipping-new-request">
+                        New Shipment Request
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-shipping-requests">
+                        Shipment Requests
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-shipping-new-consi">
+                        New Consi Shipment Request
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-shipping-consi-requests">
+                        Consi Shipment Requests
+                      </DropdownMenuItem>
+                      
+                      {/* Labels Nested Submenu */}
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger data-testid="submenu-shipping-labels">
+                          Labels
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent className="w-64">
+                          {/* Applied Ceramics Labels Nested Submenu */}
+                          <DropdownMenuSub>
+                            <DropdownMenuSubTrigger data-testid="submenu-labels-applied-ceramics">
+                              Applied Ceramics Labels
+                            </DropdownMenuSubTrigger>
+                            <DropdownMenuSubContent className="w-48">
+                              <DropdownMenuItem data-testid="submenu-ac-labels-manager">
+                                Labels Manager
+                              </DropdownMenuItem>
+                              <DropdownMenuItem data-testid="submenu-ac-blank-label">
+                                Blank Label
+                              </DropdownMenuItem>
+                              <DropdownMenuItem data-testid="submenu-ac-box-label">
+                                Box Label
+                              </DropdownMenuItem>
+                              <DropdownMenuItem data-testid="submenu-ac-combo-label">
+                                Combo Label
+                              </DropdownMenuItem>
+                              <DropdownMenuItem data-testid="submenu-ac-small-label">
+                                Small Label
+                              </DropdownMenuItem>
+                            </DropdownMenuSubContent>
+                          </DropdownMenuSub>
+                          
+                          {/* Axelis Labels Nested Submenu */}
+                          <DropdownMenuSub>
+                            <DropdownMenuSubTrigger data-testid="submenu-labels-axelis">
+                              Axelis Labels
+                            </DropdownMenuSubTrigger>
+                            <DropdownMenuSubContent className="w-48">
+                              <DropdownMenuItem data-testid="submenu-axelis-combo-label">
+                                Combo Label
+                              </DropdownMenuItem>
+                              <DropdownMenuItem data-testid="submenu-axelis-small-label">
+                                Small Label
+                              </DropdownMenuItem>
+                              <DropdownMenuItem data-testid="submenu-axelis-qr-label">
+                                QR Label
+                              </DropdownMenuItem>
+                            </DropdownMenuSubContent>
+                          </DropdownMenuSub>
+                          
+                          {/* LAM Labels Nested Submenu */}
+                          <DropdownMenuSub>
+                            <DropdownMenuSubTrigger data-testid="submenu-labels-lam">
+                              LAM Labels
+                            </DropdownMenuSubTrigger>
+                            <DropdownMenuSubContent className="w-48">
+                              <DropdownMenuItem data-testid="submenu-lam-box-label">
+                                Box Label
+                              </DropdownMenuItem>
+                              <DropdownMenuItem data-testid="submenu-lam-combo-label">
+                                Combo Label
+                              </DropdownMenuItem>
+                              <DropdownMenuItem data-testid="submenu-lam-small-label">
+                                Small Label
+                              </DropdownMenuItem>
+                              <DropdownMenuItem data-testid="submenu-lam-full-box-label">
+                                Full Box Label
+                              </DropdownMenuItem>
+                            </DropdownMenuSubContent>
+                          </DropdownMenuSub>
+                          
+                          {/* SPTS Labels Nested Submenu */}
+                          <DropdownMenuSub>
+                            <DropdownMenuSubTrigger data-testid="submenu-labels-spts">
+                              SPTS Labels
+                            </DropdownMenuSubTrigger>
+                            <DropdownMenuSubContent className="w-48">
+                              <DropdownMenuItem data-testid="submenu-spts-full-box-label">
+                                Full Box Label
+                              </DropdownMenuItem>
+                              <DropdownMenuItem data-testid="submenu-spts-bag-label">
+                                Bag Label
+                              </DropdownMenuItem>
+                              <DropdownMenuItem data-testid="submenu-spts-chuck-label">
+                                Chuck Label
+                              </DropdownMenuItem>
+                            </DropdownMenuSubContent>
+                          </DropdownMenuSub>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
+                      
+                      <DropdownMenuItem data-testid="submenu-shipping-aestm-label">
+                        AESTM Label
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-shipping-amat-label">
+                        AMAT Label
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-shipping-mattson-label">
+                        MATTSON Label
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-shipping-zebra-print">
+                        Zebra Browser Print
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-shipping-configure-zebra">
+                        Configure Zebra Printer
+                      </DropdownMenuItem>
+                    </DropdownMenuSubContent>
+                  </DropdownMenuSub>
                 </DropdownMenuContent>
               </DropdownMenu>
 
