@@ -208,53 +208,69 @@ export default function Navbar() {
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="start" className="w-64">
-                  {/* General Ledger Submenu */}
+                  {/* General Submenu */}
                   <DropdownMenuSub>
                     <DropdownMenuSubTrigger data-testid="submenu-reporting-general">
-                      General Ledger
+                      General
                     </DropdownMenuSubTrigger>
-                    <DropdownMenuSubContent className="w-72">
-                      <DropdownMenuItem data-testid="submenu-general-journal">
-                        General Journal
+                    <DropdownMenuSubContent className="w-64">
+                      <DropdownMenuItem data-testid="submenu-sales-open-orders">
+                        Sales Open Orders
                       </DropdownMenuItem>
-                      <DropdownMenuItem data-testid="submenu-inventory-adjustment">
-                        Inventory Adjustment Journal
+                      
+                      {/* Delivery Nested Submenu */}
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger data-testid="submenu-delivery">
+                          Delivery
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent className="w-56">
+                          <DropdownMenuItem data-testid="submenu-monthly-ship">
+                            Monthly Ship Report
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-average-leadtime">
+                            Average Lead-Time
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-performance-part">
+                            Performance per Part
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-shipment-part">
+                            Shipment per Part
+                          </DropdownMenuItem>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
+                      
+                      {/* Receiving Logs Nested Submenu */}
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger data-testid="submenu-receiving-logs">
+                          Receiving Logs
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent className="w-48">
+                          <DropdownMenuItem data-testid="submenu-pos">
+                            PO's
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-samples">
+                            Sample's
+                          </DropdownMenuItem>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
+                      
+                      <DropdownMenuItem data-testid="submenu-business-status">
+                        Business Status
                       </DropdownMenuItem>
-                      <DropdownMenuItem data-testid="submenu-trial-balance">
-                        General Ledger Trial Balance
+                      <DropdownMenuItem data-testid="submenu-time-card">
+                        Time Card
                       </DropdownMenuItem>
-                      <DropdownMenuItem data-testid="submenu-general-ledger">
-                        General Ledger
+                      <DropdownMenuItem data-testid="submenu-supervisor-logs">
+                        Supervisor User Logs
                       </DropdownMenuItem>
-                      <DropdownMenuItem data-testid="submenu-account-types">
-                        Account Types List
+                      <DropdownMenuItem data-testid="submenu-scan-stock">
+                        Scan to stock log
                       </DropdownMenuItem>
-                      <DropdownMenuItem data-testid="submenu-chart-accounts">
-                        Chart of Accounts
+                      <DropdownMenuItem data-testid="submenu-serial-numbers">
+                        Serial Numbers Log
                       </DropdownMenuItem>
-                      <DropdownMenuItem data-testid="submenu-income-statement">
-                        Income Statement
-                      </DropdownMenuItem>
-                      <DropdownMenuItem data-testid="submenu-full-income-statement">
-                        Full Income Statement (12 months)
-                      </DropdownMenuItem>
-                      <DropdownMenuItem data-testid="submenu-balance-sheet">
-                        Balance Sheet
-                      </DropdownMenuItem>
-                      <DropdownMenuItem data-testid="submenu-cash-disbursement">
-                        Cash Disbursement Journal
-                      </DropdownMenuItem>
-                      <DropdownMenuItem data-testid="submenu-cash-flow">
-                        Cash Flow Statement
-                      </DropdownMenuItem>
-                      <DropdownMenuItem data-testid="submenu-discrepancies">
-                        Discrepancies Check
-                      </DropdownMenuItem>
-                      <DropdownMenuItem data-testid="submenu-checks-processing">
-                        Check's Processing
-                      </DropdownMenuItem>
-                      <DropdownMenuItem data-testid="submenu-customs">
-                        Customs
+                      <DropdownMenuItem data-testid="submenu-shipped-serial">
+                        Shipped Serial Number Log
                       </DropdownMenuItem>
                     </DropdownMenuSubContent>
                   </DropdownMenuSub>
