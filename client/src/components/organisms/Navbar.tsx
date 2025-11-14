@@ -16,11 +16,17 @@ import {
   Server,
   ChefHat,
   Bookmark,
-  KeyRound
+  KeyRound,
+  Layers
 } from "lucide-react";
 import ThemeToggle from "@/components/atoms/ThemeToggle";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import ProfileEditor from "@/components/organisms/ProfileEditor";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import logoImage from "@assets/ACI_LOGO-400-png_1763027135425.png";
 import helpDeskLogo from "@assets/OngoingIT_logo-2-rgb IT ONLY_1763049689844.png";
 import gepardLogo from "@assets/gepard-192_1763050673725.png";
@@ -65,23 +71,34 @@ export default function Navbar() {
         <div className="flex items-center justify-between gap-4 h-16">
           {/* Logo and Navigation */}
           <div className="flex items-center gap-4">
-            {/* ACID Logo Dropdown - Premium Menu */}
+            {/* Company Logo */}
+            <img 
+              src={logoImage} 
+              alt="Applied Ceramics Inc" 
+              className="h-10 w-auto object-contain"
+              data-testid="logo-image"
+            />
+            
+            {/* Resources Dropdown Menu */}
             <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="ghost"
-                  className="p-0 h-10 hover:bg-transparent focus-visible:ring-2 focus-visible:ring-primary/60"
-                  aria-label="ACID Systems Menu"
-                  data-testid="button-acid-logo-menu"
-                >
-                  <img 
-                    src={logoImage} 
-                    alt="Applied Ceramics Inc" 
-                    className="h-10 w-auto object-contain"
-                    data-testid="logo-image"
-                  />
-                </Button>
-              </DropdownMenuTrigger>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <DropdownMenuTrigger asChild>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="hidden md:flex"
+                      aria-label="Resources"
+                      data-testid="button-resources"
+                    >
+                      <Layers className="h-4 w-4" />
+                    </Button>
+                  </DropdownMenuTrigger>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>Resources</p>
+                </TooltipContent>
+              </Tooltip>
               <DropdownMenuContent 
                 align="start" 
                 sideOffset={12}
@@ -183,17 +200,23 @@ export default function Navbar() {
               </DropdownMenuContent>
             </DropdownMenu>
             <div className="hidden md:flex items-center gap-1">
-              <Button 
-                variant="ghost" 
-                size="sm"
-                asChild
-                data-testid="button-back-to-dashboard"
-              >
-                <Link href="/">
-                  <Home className="h-4 w-4 mr-1.5" />
-                  Dashboard
-                </Link>
-              </Button>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button 
+                    variant="ghost" 
+                    size="icon"
+                    asChild
+                    data-testid="button-back-to-dashboard"
+                  >
+                    <Link href="/">
+                      <Home className="h-4 w-4" />
+                    </Link>
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>Dashboard</p>
+                </TooltipContent>
+              </Tooltip>
               
               {/* Reporting Dropdown */}
               <DropdownMenu>

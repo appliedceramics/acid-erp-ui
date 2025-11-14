@@ -61,6 +61,13 @@
   --font-serif: Georgia, serif;
   --font-mono: Menlo, monospace;
   --radius: .5rem;
+  
+  /* Feature Button Tokens */
+  --feature-surface-from: 207 88% 36%;
+  --feature-surface-to: 196 83% 55%;
+  --feature-border: 207 88% 50%;
+  --feature-glow: 207 88% 36%;
+  --feature-icon: 0 0% 100%;
   --shadow-2xs: 0px 2px 0px 0px hsl(0 0% 0% / 0.00);
   --shadow-xs: 0px 2px 0px 0px hsl(0 0% 0% / 0.00);
   --shadow-sm: 0px 2px 0px 0px hsl(0 0% 0% / 0.00), 0px 1px 2px -1px hsl(0 0% 0% / 0.00);
@@ -155,6 +162,14 @@
   --chart-3: 262 52% 65%;
   --chart-4: 32 95% 65%;
   --chart-5: 340 82% 65%;
+  
+  /* Feature Button Tokens (Dark Mode - brighter for contrast) */
+  --feature-surface-from: 207 88% 45%;
+  --feature-surface-to: 196 70% 65%;
+  --feature-border: 207 88% 60%;
+  --feature-glow: 207 88% 45%;
+  --feature-icon: 0 0% 100%;
+  
   --shadow-2xs: 0px 2px 0px 0px hsl(0 0% 0% / 0.00);
   --shadow-xs: 0px 2px 0px 0px hsl(0 0% 0% / 0.00);
   --shadow-sm: 0px 2px 0px 0px hsl(0 0% 0% / 0.00), 0px 1px 2px -1px hsl(0 0% 0% / 0.00);
@@ -312,5 +327,50 @@
   .border.active-elevate-2:not(.no-active-interaction-elevate)::after,
   .border.hover-elevate:not(.no-hover-interaction-elevate)::after {
     inset: -1px;
+  }
+  
+  /* Feature Button Styling - Premium gradient-backed icon buttons */
+  .btn-feature {
+    position: relative;
+    background: linear-gradient(135deg, 
+      hsl(var(--feature-surface-from)) 0%, 
+      hsl(var(--feature-surface-to)) 100%);
+    border: 1px solid hsl(var(--feature-border) / 0.3);
+    box-shadow: 
+      0 0 0 1px hsl(var(--feature-border) / 0.1) inset,
+      0 1px 2px 0 rgb(0 0 0 / 0.05),
+      0 0 8px 0 hsl(var(--feature-glow) / 0.15);
+    transition: all 200ms ease-out;
+  }
+  
+  .btn-feature svg {
+    color: hsl(var(--feature-icon));
+    filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.2));
+  }
+  
+  .btn-feature:hover {
+    border-color: hsl(var(--feature-border) / 0.5);
+    box-shadow: 
+      0 0 0 1px hsl(var(--feature-border) / 0.2) inset,
+      0 2px 4px 0 rgb(0 0 0 / 0.08),
+      0 0 16px 0 hsl(var(--feature-glow) / 0.3);
+    transform: translateY(-1px);
+  }
+  
+  .btn-feature:active {
+    transform: translateY(0);
+    box-shadow: 
+      0 0 0 1px hsl(var(--feature-border) / 0.3) inset,
+      0 1px 2px 0 rgb(0 0 0 / 0.1),
+      0 0 12px 0 hsl(var(--feature-glow) / 0.25);
+  }
+  
+  .btn-feature:focus-visible {
+    outline: 2px solid hsl(var(--feature-glow));
+    outline-offset: 2px;
+    box-shadow: 
+      0 0 0 1px hsl(var(--feature-border) / 0.2) inset,
+      0 2px 4px 0 rgb(0 0 0 / 0.08),
+      0 0 20px 0 hsl(var(--feature-glow) / 0.4);
   }
 }

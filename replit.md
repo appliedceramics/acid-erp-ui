@@ -165,20 +165,29 @@ server/
      - Receiving
    - **PISAK**: Tenant Manager, Floors Manager, Spaces Manager
 
-### Dashboard Features (Nov 13)
+3. **Completed Quality Control Navigation Menu** (Nov 14):
+   - IPI Tracker
+   - **Samples** (nested): Samples Waiting Zone, Active Log
+   - IDR/EDR
+   - Repair On The Fly
+   - **IDR Reporting** (nested): View All IDRs, IDR Discrepancy per Group
+   - **EDR Reporting** (nested): View All EDRs, EDR Discrepancy per Group
+   - Minor Log
+   - **Action Forms** (nested): Action Forms List, Action Forms Log, Scan Action Form
+   - **General Action Requests** (nested): Create General Action Request, General Action Requests, Scan General Action Request
+   - IDR Travelers Report
+   - First Articles
 
-3. **Eliminated horizontal scrolling** - Tasks now display in responsive grid
-4. **Added collapsible functionality** to all main sections (Tasks, Alerts, News)
-5. **Created Shortcuts/Favorites** component for quick access management
-6. **Redesigned Navbar** with:
+### Dashboard Features (Nov 13-14)
+
+4. **Eliminated horizontal scrolling** - Tasks now display in responsive grid
+5. **Added collapsible functionality** to all main sections (Tasks, Alerts, News)
+6. **Created Shortcuts/Favorites** component for quick access management
+7. **Redesigned Navbar** with:
    - Lighter background (uses card background)
-   - **Premium ACID Logo Dropdown Menu** featuring:
-     - Wider layout (w-72) with gradient background and primary border accent
-     - Three organized sections: Servers, Applications, Utilities
-     - Server items with flag badges (USA, Croatia) in circular overlays
-     - Colored icons: Info (servers), Orange (GASTRO), Success (Bookmarks), Warning (Passwords)
-     - Logo items (Gepard, AdminZone) with grayscale-to-color transitions
-     - Enhanced hover states with elevation effects
+   - **Icon-only Dashboard button** with tooltip showing "Dashboard" on hover (Nov 14)
+   - **Icon-only Resources button** (Layers icon) with tooltip showing "Resources" on hover (Nov 14)
+   - Company logo as simple image (logo dropdown removed Nov 14)
    - **Enhanced Help Desk button** with OngoingIT logo featuring:
      - Grayscale filter by default
      - Smooth color transition on hover/focus/press (200ms ease-out)
@@ -187,10 +196,10 @@ server/
    - Search menu with dropdown
    - Company directory, Help Desk, Change Date buttons
    - Responsive mobile menu
-7. **Tightened layout** - Reduced spacing for more information-dense design
-8. **Added Quick Stats** panel showing real-time metrics
-9. **Enhanced QuickActions** bar with search and action buttons
-10. **Refined color palette**:
+8. **Tightened layout** - Reduced spacing for more information-dense design
+9. **Added Quick Stats** panel showing real-time metrics
+10. **Enhanced QuickActions** bar with search and action buttons
+11. **Refined color palette**:
    - Primary blue darkened to L=36% (light) / L=40% (dark) for better contrast
    - Info color changed to distinct teal/cyan (hue 196) to differentiate from primary blue
    - 19 lightness units separation between primary and info for clear visual distinction
