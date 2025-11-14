@@ -68,11 +68,12 @@ export default function Navbar() {
   });
 
   const formatSystemDate = (date: Date): string => {
-    return new Intl.DateTimeFormat('en-US', {
+    const formatted = new Intl.DateTimeFormat('en-US', {
       month: '2-digit',
       day: '2-digit',
       year: 'numeric'
     }).format(date);
+    return formatted.replace(/\//g, '-');
   };
   return (
     <nav className="border-b bg-card" data-testid="navbar">
