@@ -87,7 +87,7 @@ export default function Navbar() {
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="hidden md:flex"
+                      className="hidden md:flex btn-feature"
                       aria-label="Resources"
                       data-testid="button-resources"
                     >
@@ -205,6 +205,7 @@ export default function Navbar() {
                   <Button 
                     variant="ghost" 
                     size="icon"
+                    className="btn-feature"
                     asChild
                     data-testid="button-back-to-dashboard"
                   >
