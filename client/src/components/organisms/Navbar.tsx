@@ -89,11 +89,14 @@ export default function Navbar() {
 
   const handleSystemDateClick = () => {
     if (systemDateActive) {
-      // If already active, deactivate
+      // If already active, deactivate and reset to today
+      const today = new Date();
       setSystemDateActive(false);
+      setCurrentSystemDate(today);
+      setTempSelectedDate(today);
     } else {
       // If inactive, open calendar dialog to select date
-      setTempSelectedDate(currentSystemDate);
+      setTempSelectedDate(new Date()); // Start from today
       setSystemDateDialogOpen(true);
     }
   };
@@ -109,6 +112,14 @@ export default function Navbar() {
   const handleDateCancel = () => {
     setTempSelectedDate(currentSystemDate);
     setSystemDateDialogOpen(false);
+  };
+
+  const handleDialogOpenChange = (open: boolean) => {
+    if (!open) {
+      // Dialog closed via Esc or outside click - reset temp selection
+      setTempSelectedDate(currentSystemDate);
+    }
+    setSystemDateDialogOpen(open);
   };
   return (
     <nav className="border-b bg-card" data-testid="navbar">
@@ -1818,7 +1829,7 @@ export default function Navbar() {
         onOpenChange={setProfileDialogOpen}
       />
 
-      <Dialog open={systemDateDialogOpen} onOpenChange={setSystemDateDialogOpen}>
+      <Dialog open={systemDateDialogOpen} onOpenChange={handleDialogOpenChange}>
         <DialogContent className="sm:max-w-[425px]" data-testid="dialog-system-date">
           <DialogHeader>
             <DialogTitle>Change System Date</DialogTitle>
