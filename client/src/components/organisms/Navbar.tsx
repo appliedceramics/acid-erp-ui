@@ -61,10 +61,19 @@ export default function Navbar() {
   const [profileDialogOpen, setProfileDialogOpen] = useState(false);
   const [systemDateActive, setSystemDateActive] = useState(false);
   const [selectedLanguage, setSelectedLanguage] = useState('en');
+  const [currentSystemDate] = useState(new Date());
 
   const { data: profile } = useQuery<UserProfile | null>({
     queryKey: ["/api/user-profile"],
   });
+
+  const formatSystemDate = (date: Date): string => {
+    return new Intl.DateTimeFormat('en-US', {
+      month: '2-digit',
+      day: '2-digit',
+      year: 'numeric'
+    }).format(date);
+  };
   return (
     <nav className="border-b bg-card" data-testid="navbar">
       <div className="max-w-[1600px] mx-auto px-4 md:px-6">
@@ -192,6 +201,27 @@ export default function Navbar() {
                       </span>
                     </div>
                     <span>Help Desk</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem 
+                    className="px-3 py-2 rounded-lg hover-elevate active-elevate-2 flex items-center gap-3" 
+                    data-testid="menu-system-date"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setSystemDateActive(!systemDateActive);
+                    }}
+                    data-state={systemDateActive ? "active" : "inactive"}
+                    aria-pressed={systemDateActive}
+                  >
+                    <div className="h-6 w-6 shrink-0 flex items-center justify-center relative">
+                      <div className="relative h-5 w-5">
+                        <Calendar className={`h-5 w-5 ${systemDateActive ? 'text-destructive' : 'text-muted-foreground'}`} />
+                        <span className="absolute -right-0.5 -bottom-0.5 bg-background dark:bg-card rounded-full p-0.5 border border-border">
+                          <Settings className={`h-2 w-2 ${systemDateActive ? 'text-warning-foreground' : 'text-warning'}`} />
+                        </span>
+                      </div>
+                    </div>
+                    <span className="flex-1">Change System Date</span>
+                    {systemDateActive && <span className="text-xs text-muted-foreground">Active</span>}
                   </DropdownMenuItem>
                   <DropdownMenuItem className="px-3 py-2 rounded-lg hover-elevate active-elevate-2 flex items-center gap-3" data-testid="menu-bookmarks">
                     <div className="h-6 w-6 shrink-0 flex items-center justify-center">
