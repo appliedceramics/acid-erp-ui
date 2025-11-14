@@ -180,6 +180,17 @@ export default function Navbar() {
                   <DropdownMenuLabel className="text-xs text-muted-foreground px-2">
                     Utilities
                   </DropdownMenuLabel>
+                  <DropdownMenuItem className="px-3 py-2 rounded-lg hover-elevate active-elevate-2 flex items-center gap-3 group" data-testid="menu-help-desk">
+                    <div className="h-6 w-6 shrink-0 flex items-center justify-center">
+                      <img
+                        src={helpDeskLogo}
+                        alt="OngoingIT Help Desk"
+                        className="h-5 w-5 object-contain transition-all duration-200 ease-out grayscale contrast-105 brightness-95 group-hover:grayscale-0 group-hover:brightness-102 group-hover:scale-105"
+                        data-testid="img-helpdesk-utilities-logo"
+                      />
+                    </div>
+                    <span>Help Desk</span>
+                  </DropdownMenuItem>
                   <DropdownMenuItem className="px-3 py-2 rounded-lg hover-elevate active-elevate-2 flex items-center gap-3" data-testid="menu-bookmarks">
                     <div className="h-6 w-6 shrink-0 flex items-center justify-center">
                       <Bookmark className="h-5 w-5 text-success" />
@@ -1559,21 +1570,27 @@ export default function Navbar() {
           <div className="flex items-center gap-2">
             {/* Desktop Actions */}
             <div className="hidden md:flex items-center gap-2">
-              <Button 
-                variant="outline" 
-                size="sm"
-                className="gap-2 group"
-                aria-label="Help Desk"
-                data-testid="button-help-desk"
-              >
-                <img
-                  src={helpDeskLogo}
-                  alt=""
-                  className="h-5 w-5 object-contain transition-all duration-200 ease-out grayscale contrast-105 brightness-95 group-hover:grayscale-0 group-hover:brightness-102 group-hover:scale-105 group-focus-visible:grayscale-0 group-focus-visible:brightness-102 group-focus-visible:scale-105 group-active:grayscale-0 group-active:brightness-102 group-active:scale-105"
-                  data-testid="img-helpdesk-logo"
-                />
-                Help Desk
-              </Button>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button 
+                    variant="ghost" 
+                    size="icon"
+                    className="btn-feature"
+                    aria-label="Help Desk"
+                    data-testid="button-help-desk"
+                  >
+                    <img
+                      src={helpDeskLogo}
+                      alt=""
+                      className="h-4 w-4 object-contain"
+                      data-testid="img-helpdesk-logo"
+                    />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>Help Desk</p>
+                </TooltipContent>
+              </Tooltip>
               <Button 
                 variant={systemDateActive ? "destructive" : "outline"}
                 size="sm"
