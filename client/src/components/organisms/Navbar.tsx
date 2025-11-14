@@ -594,6 +594,57 @@ export default function Navbar() {
                           </DropdownMenuSub>
                         </DropdownMenuSubContent>
                       </DropdownMenuSub>
+                      
+                      {/* General Ledger Nested Submenu */}
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger data-testid="submenu-general-ledger">
+                          General Ledger
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent className="w-72">
+                          <DropdownMenuItem data-testid="submenu-gl-general-journal">
+                            General Journal
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-gl-inventory-adjustment">
+                            Inventory Adjustment Journal
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-gl-trial-balance">
+                            General Ledger Trial Balance
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-gl-general-ledger">
+                            General Ledger
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-gl-account-types">
+                            Account Types List
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-gl-chart-accounts">
+                            Chart of Accounts
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-gl-income-statement">
+                            Income Statement
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-gl-full-income-statement">
+                            Full Income Statement (12 months)
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-gl-balance-sheet">
+                            Balance Sheet
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-gl-cash-disbursement">
+                            Cash Disbursement Journal
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-gl-cash-flow">
+                            Cash Flow Statement
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-gl-discrepancies">
+                            Discrepancies Check
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-gl-checks-processing">
+                            Check's Processing
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-gl-customs">
+                            Customs
+                          </DropdownMenuItem>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
                     </DropdownMenuSubContent>
                   </DropdownMenuSub>
                   {/* Production Submenu */}
