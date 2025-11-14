@@ -1423,21 +1423,108 @@ export default function Navbar() {
                     Quality Control
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="start" className="w-56">
-                  <DropdownMenuItem data-testid="submenu-qc-samples">
-                    Samples
+                <DropdownMenuContent align="start" className="w-64">
+                  <DropdownMenuItem data-testid="submenu-qc-ipi-tracker">
+                    IPI Tracker
                   </DropdownMenuItem>
-                  <DropdownMenuItem data-testid="submenu-qc-idr">
-                    IDR Reporting
+                  
+                  {/* Samples Nested Submenu */}
+                  <DropdownMenuSub>
+                    <DropdownMenuSubTrigger data-testid="submenu-qc-samples">
+                      Samples
+                    </DropdownMenuSubTrigger>
+                    <DropdownMenuSubContent className="w-56">
+                      <DropdownMenuItem data-testid="submenu-samples-waiting-zone">
+                        Samples Waiting Zone
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-samples-active-log">
+                        Active Log
+                      </DropdownMenuItem>
+                    </DropdownMenuSubContent>
+                  </DropdownMenuSub>
+                  
+                  <DropdownMenuItem data-testid="submenu-qc-idr-edr">
+                    IDR/EDR
                   </DropdownMenuItem>
-                  <DropdownMenuItem data-testid="submenu-qc-edr">
-                    EDR Reporting
+                  <DropdownMenuItem data-testid="submenu-qc-repair-on-fly">
+                    Repair On The Fly
                   </DropdownMenuItem>
-                  <DropdownMenuItem data-testid="submenu-qc-action-forms">
-                    Action Forms
+                  
+                  {/* IDR Reporting Nested Submenu */}
+                  <DropdownMenuSub>
+                    <DropdownMenuSubTrigger data-testid="submenu-qc-idr">
+                      IDR Reporting
+                    </DropdownMenuSubTrigger>
+                    <DropdownMenuSubContent className="w-64">
+                      <DropdownMenuItem data-testid="submenu-idr-view-all">
+                        View All IDRs
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-idr-discrepancy">
+                        IDR Discrepancy per Group
+                      </DropdownMenuItem>
+                    </DropdownMenuSubContent>
+                  </DropdownMenuSub>
+                  
+                  {/* EDR Reporting Nested Submenu */}
+                  <DropdownMenuSub>
+                    <DropdownMenuSubTrigger data-testid="submenu-qc-edr">
+                      EDR Reporting
+                    </DropdownMenuSubTrigger>
+                    <DropdownMenuSubContent className="w-64">
+                      <DropdownMenuItem data-testid="submenu-edr-view-all">
+                        View All EDRs
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-edr-discrepancy">
+                        EDR Discrepancy per Group
+                      </DropdownMenuItem>
+                    </DropdownMenuSubContent>
+                  </DropdownMenuSub>
+                  
+                  <DropdownMenuItem data-testid="submenu-qc-minor-log">
+                    Minor Log
                   </DropdownMenuItem>
-                  <DropdownMenuItem data-testid="submenu-qc-general-requests">
-                    General Action Requests
+                  
+                  {/* Action Forms Nested Submenu */}
+                  <DropdownMenuSub>
+                    <DropdownMenuSubTrigger data-testid="submenu-qc-action-forms">
+                      Action Forms
+                    </DropdownMenuSubTrigger>
+                    <DropdownMenuSubContent className="w-56">
+                      <DropdownMenuItem data-testid="submenu-action-forms-list">
+                        Action Forms List
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-action-forms-log">
+                        Action Forms Log
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-action-forms-scan">
+                        Scan Action Form
+                      </DropdownMenuItem>
+                    </DropdownMenuSubContent>
+                  </DropdownMenuSub>
+                  
+                  {/* General Action Requests Nested Submenu */}
+                  <DropdownMenuSub>
+                    <DropdownMenuSubTrigger data-testid="submenu-qc-general-requests">
+                      General Action Requests
+                    </DropdownMenuSubTrigger>
+                    <DropdownMenuSubContent className="w-72">
+                      <DropdownMenuItem data-testid="submenu-general-create">
+                        Create General Action Request
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-general-requests-list">
+                        General Action Requests
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-general-scan">
+                        Scan General Action Request
+                      </DropdownMenuItem>
+                    </DropdownMenuSubContent>
+                  </DropdownMenuSub>
+                  
+                  <DropdownMenuItem data-testid="submenu-qc-idr-travelers">
+                    IDR Travelers Report
+                  </DropdownMenuItem>
+                  <DropdownMenuItem data-testid="submenu-qc-first-articles">
+                    First Articles
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
