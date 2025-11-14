@@ -187,33 +187,37 @@ server/
    - Lighter background (uses card background)
    - **Icon-only Dashboard button** with tooltip showing "Dashboard" on hover (Nov 14)
    - **Icon-only Resources button** (Layers icon) with tooltip showing "Resources" on hover (Nov 14)
+   - **Icon-only Help Desk button** (OngoingIT logo) with tooltip showing "Help Desk" on hover (Nov 14)
    - Company logo as simple image (logo dropdown removed Nov 14)
-   - **Enhanced Help Desk button** with OngoingIT logo featuring:
-     - Grayscale filter by default
-     - Smooth color transition on hover/focus/press (200ms ease-out)
-     - Subtle scale animation (105%) on interaction
-     - Responsive sizing: 20x20px desktop, 18x18px mobile
    - Search menu with dropdown
-   - Company directory, Help Desk, Change Date buttons
+   - Company directory, Change Date buttons
    - Responsive mobile menu
    
 8. **Premium Feature Button Styling** (Nov 14):
    - Created `.btn-feature` utility class for distinctive premium controls
-   - Applied to Resources and Dashboard buttons for visual prominence
-   - **Design System**:
-     - Gradient background: Linear gradient (135deg) from primary blue to info teal
+   - Applied to Resources, Dashboard, and Help Desk buttons for visual prominence
+   - **Design System Refinement** (grayscale gradient):
+     - Background: Grayscale gradient (light: 88%→96%, dark: 20%→28%)
      - Glass border: Semi-transparent border with dual-layer inset glow
      - Glow effect: Base 8px spread, intensifies to 16px on hover, 20px on focus
      - Micro-interactions: Smooth 200ms transitions, subtle lift (-1px) on hover
-     - Icon styling: White color with drop-shadow for depth
-   - **Dark Mode Adaptation**: Brighter colors (L=45-65%) vs light mode (L=36-50%) for contrast
-   - **Accessibility**: Full aria-label support, keyboard navigation, proper focus states
+     - **Icon colorization**: SVG icons and images grayscale at rest, colorize to primary blue on hover, info teal on active
+   - **Image Support**: Extended CSS to handle both SVG icons and bitmap images with consistent grayscale-to-color transitions
+   - **Dark Mode Adaptation**: Proper contrast with darker gradients and adjusted glow effects
+   - **Accessibility**: Full aria-label support, keyboard navigation, proper focus states, tooltips
    - **Design Tokens**: Dedicated CSS variables for surface gradient, border, glow, and icon colors
    
-9. **Tightened layout** - Reduced spacing for more information-dense design
-10. **Added Quick Stats** panel showing real-time metrics
-11. **Enhanced QuickActions** bar with search and action buttons
-12. **Refined color palette**:
+9. **Help Desk Dual Access** (Nov 14):
+   - Added Help Desk to Resources → Utilities dropdown menu (first item)
+   - Maintained icon-only Help Desk button in main navbar
+   - **UX Strategy**: Dual access provides quick icon access for power users + discoverable dropdown entry for onboarding
+   - **Logical Grouping**: Help Desk with Bookmarks and Passwords in Utilities maps to "self-service support tools"
+   - **Visual Consistency**: Both locations use OngoingIT logo with grayscale-to-color transition
+   
+10. **Tightened layout** - Reduced spacing for more information-dense design
+11. **Added Quick Stats** panel showing real-time metrics
+12. **Enhanced QuickActions** bar with search and action buttons
+13. **Refined color palette**:
    - Primary blue darkened to L=36% (light) / L=40% (dark) for better contrast
    - Info color changed to distinct teal/cyan (hue 196) to differentiate from primary blue
    - 19 lightness units separation between primary and info for clear visual distinction
