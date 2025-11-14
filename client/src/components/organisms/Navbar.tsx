@@ -47,6 +47,15 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuSubContent,
 } from "@/components/ui/dropdown-menu";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Calendar as CalendarComponent } from "@/components/ui/calendar";
 
 const languages = [
   { code: 'en', name: 'English', Flag: US },
@@ -60,8 +69,10 @@ const languages = [
 export default function Navbar() {
   const [profileDialogOpen, setProfileDialogOpen] = useState(false);
   const [systemDateActive, setSystemDateActive] = useState(false);
+  const [systemDateDialogOpen, setSystemDateDialogOpen] = useState(false);
   const [selectedLanguage, setSelectedLanguage] = useState('en');
-  const [currentSystemDate] = useState(new Date());
+  const [currentSystemDate, setCurrentSystemDate] = useState(new Date());
+  const [tempSelectedDate, setTempSelectedDate] = useState<Date | undefined>(new Date());
 
   const { data: profile } = useQuery<UserProfile | null>({
     queryKey: ["/api/user-profile"],
@@ -74,6 +85,30 @@ export default function Navbar() {
       year: 'numeric'
     }).format(date);
     return formatted.replace(/\//g, '-');
+  };
+
+  const handleSystemDateClick = () => {
+    if (systemDateActive) {
+      // If already active, deactivate
+      setSystemDateActive(false);
+    } else {
+      // If inactive, open calendar dialog to select date
+      setTempSelectedDate(currentSystemDate);
+      setSystemDateDialogOpen(true);
+    }
+  };
+
+  const handleDateConfirm = () => {
+    if (tempSelectedDate) {
+      setCurrentSystemDate(tempSelectedDate);
+      setSystemDateActive(true);
+      setSystemDateDialogOpen(false);
+    }
+  };
+
+  const handleDateCancel = () => {
+    setTempSelectedDate(currentSystemDate);
+    setSystemDateDialogOpen(false);
   };
   return (
     <nav className="border-b bg-card" data-testid="navbar">
@@ -208,18 +243,13 @@ export default function Navbar() {
                     data-testid="menu-system-date"
                     onClick={(e) => {
                       e.preventDefault();
-                      setSystemDateActive(!systemDateActive);
+                      handleSystemDateClick();
                     }}
                     data-state={systemDateActive ? "active" : "inactive"}
                     aria-pressed={systemDateActive}
                   >
-                    <div className="h-6 w-6 shrink-0 flex items-center justify-center relative">
-                      <div className="relative h-5 w-5">
-                        <Calendar className={`h-5 w-5 ${systemDateActive ? 'text-destructive' : 'text-muted-foreground'}`} />
-                        <span className="absolute -right-0.5 -bottom-0.5 bg-background dark:bg-card rounded-full p-0.5 border border-border">
-                          <Settings className={`h-2 w-2 ${systemDateActive ? 'text-warning-foreground' : 'text-warning'}`} />
-                        </span>
-                      </div>
+                    <div className="h-6 w-6 shrink-0 flex items-center justify-center">
+                      <Calendar className={`h-5 w-5 ${systemDateActive ? 'text-destructive' : 'text-muted-foreground'}`} />
                     </div>
                     <span className="flex-1">Change System Date</span>
                     {systemDateActive && <span className="text-xs text-muted-foreground">Active</span>}
@@ -1631,18 +1661,13 @@ export default function Navbar() {
                   <Button 
                     variant={systemDateActive ? "destructive" : "ghost"}
                     size="icon"
-                    onClick={() => setSystemDateActive(!systemDateActive)}
+                    onClick={handleSystemDateClick}
                     className={`${systemDateActive ? '' : 'btn-feature'}`}
                     data-testid="button-system-date"
                     aria-label={`Change System Date - Currently Set as: ${formatSystemDate(currentSystemDate)}`}
                     aria-pressed={systemDateActive}
                   >
-                    <div className="relative h-4 w-4">
-                      <Calendar className={`h-4 w-4 ${systemDateActive ? 'text-destructive-foreground' : ''}`} />
-                      <span className="absolute -right-1 -bottom-1 bg-background dark:bg-card rounded-full p-0.5 border border-border">
-                        <Settings className={`h-2.5 w-2.5 ${systemDateActive ? 'text-warning-foreground' : 'text-warning'}`} />
-                      </span>
-                    </div>
+                    <Calendar className={`h-4 w-4 ${systemDateActive ? 'text-destructive-foreground' : ''}`} />
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent>
@@ -1774,16 +1799,12 @@ export default function Navbar() {
                     Help Desk
                   </DropdownMenuItem>
                   <DropdownMenuItem 
-                    onClick={() => setSystemDateActive(!systemDateActive)}
+                    onClick={handleSystemDateClick}
                     data-testid="mobile-menu-date"
                   >
-                    <div className="relative h-4 w-4 mr-2">
-                      <Calendar className={`h-4 w-4 ${systemDateActive ? 'text-destructive' : 'text-muted-foreground'}`} />
-                      <span className="absolute -right-1 -bottom-1 bg-background dark:bg-card rounded-full p-0.5 border border-border">
-                        <Settings className={`h-2.5 w-2.5 ${systemDateActive ? 'text-warning-foreground' : 'text-warning'}`} />
-                      </span>
-                    </div>
-                    System Date
+                    <Calendar className={`h-4 w-4 mr-2 ${systemDateActive ? 'text-destructive' : 'text-muted-foreground'}`} />
+                    Change System Date
+                    {systemDateActive && <span className="ml-auto text-xs text-muted-foreground">Active</span>}
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -1796,6 +1817,42 @@ export default function Navbar() {
         open={profileDialogOpen}
         onOpenChange={setProfileDialogOpen}
       />
+
+      <Dialog open={systemDateDialogOpen} onOpenChange={setSystemDateDialogOpen}>
+        <DialogContent className="sm:max-w-[425px]" data-testid="dialog-system-date">
+          <DialogHeader>
+            <DialogTitle>Change System Date</DialogTitle>
+            <DialogDescription>
+              Select a date to use as the system date. Current date: {formatSystemDate(currentSystemDate)}
+            </DialogDescription>
+          </DialogHeader>
+          <div className="flex justify-center py-4">
+            <CalendarComponent
+              mode="single"
+              selected={tempSelectedDate}
+              onSelect={setTempSelectedDate}
+              className="rounded-md border"
+              data-testid="calendar-date-picker"
+            />
+          </div>
+          <DialogFooter>
+            <Button 
+              variant="outline" 
+              onClick={handleDateCancel}
+              data-testid="button-cancel-date"
+            >
+              Cancel
+            </Button>
+            <Button 
+              onClick={handleDateConfirm}
+              disabled={!tempSelectedDate}
+              data-testid="button-confirm-date"
+            >
+              Confirm
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </nav>
   );
 }
