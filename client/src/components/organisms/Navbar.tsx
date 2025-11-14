@@ -1096,15 +1096,60 @@ export default function Navbar() {
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="start" className="w-56">
-                  <DropdownMenuItem data-testid="submenu-production-housekeeping">
-                    Housekeeping
-                  </DropdownMenuItem>
-                  <DropdownMenuItem data-testid="submenu-production-it">
-                    IT Dept.
-                  </DropdownMenuItem>
-                  <DropdownMenuItem data-testid="submenu-production-maintenance">
-                    Machine Maintenance
-                  </DropdownMenuItem>
+                  {/* Housekeeping (HK) Submenu */}
+                  <DropdownMenuSub>
+                    <DropdownMenuSubTrigger data-testid="submenu-production-housekeeping">
+                      Housekeeping (HK)
+                    </DropdownMenuSubTrigger>
+                    <DropdownMenuSubContent className="w-56">
+                      <DropdownMenuItem data-testid="submenu-hk-new-report">
+                        New HK Report
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-hk-report-tracker">
+                        HK Report Tracker
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-hk-building-catalog">
+                        Building Catalog
+                      </DropdownMenuItem>
+                    </DropdownMenuSubContent>
+                  </DropdownMenuSub>
+                  
+                  {/* IT Support Submenu */}
+                  <DropdownMenuSub>
+                    <DropdownMenuSubTrigger data-testid="submenu-production-it">
+                      IT Support
+                    </DropdownMenuSubTrigger>
+                    <DropdownMenuSubContent className="w-56">
+                      <DropdownMenuItem data-testid="submenu-it-request-tracker">
+                        IT Request Tracker
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-it-equipment">
+                        IT Equipment
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-it-custom-qr">
+                        Custom QR Code
+                      </DropdownMenuItem>
+                    </DropdownMenuSubContent>
+                  </DropdownMenuSub>
+                  
+                  {/* Maintenance Submenu */}
+                  <DropdownMenuSub>
+                    <DropdownMenuSubTrigger data-testid="submenu-production-maintenance">
+                      Maintenance
+                    </DropdownMenuSubTrigger>
+                    <DropdownMenuSubContent className="w-56">
+                      <DropdownMenuItem data-testid="submenu-maintenance-new-failure">
+                        New failure report
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-maintenance-repair-tracker">
+                        Repair tracker
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-maintenance-machine-catalog">
+                        Machine catalog
+                      </DropdownMenuItem>
+                    </DropdownMenuSubContent>
+                  </DropdownMenuSub>
+                  
                   <DropdownMenuItem data-testid="submenu-production-manufacturing">
                     Manufacturing
                   </DropdownMenuItem>
