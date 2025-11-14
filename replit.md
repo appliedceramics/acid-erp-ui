@@ -213,11 +213,24 @@ server/
    - **UX Strategy**: Dual access provides quick icon access for power users + discoverable dropdown entry for onboarding
    - **Logical Grouping**: Help Desk with Bookmarks and Passwords in Utilities maps to "self-service support tools"
    - **Visual Consistency**: Both locations use OngoingIT logo with grayscale-to-color transition
+   - **Dark Mode Fix**: Implemented lighter background chip (36-42% lightness) with disabled Radix overlay for logo visibility
    
-10. **Tightened layout** - Reduced spacing for more information-dense design
-11. **Added Quick Stats** panel showing real-time metrics
-12. **Enhanced QuickActions** bar with search and action buttons
-13. **Refined color palette**:
+10. **System Date Dual Access** (Nov 14):
+   - Converted navbar System Date button to icon-only with btn-feature styling
+   - Added System Date to Resources → Utilities dropdown menu (second item, after Help Desk)
+   - **Toggle Functionality**: Button turns red (destructive variant) when active, returns to btn-feature styling when inactive
+   - **Dynamic Tooltip**: "Change System Date - Currently Set as: MM-DD-YYYY" format using Intl.DateTimeFormat
+   - **State Synchronization**: Navbar and dropdown menu item share toggle state via useState hook
+   - **Visual Indicators**: 
+     - Calendar icon + Settings badge overlay (badge color changes with state)
+     - Dropdown shows "Active" text indicator when toggled on
+     - Full aria-label and aria-pressed accessibility support
+   - **UX Pattern**: Follows same dual-access pattern as Help Desk for consistency
+   
+11. **Tightened layout** - Reduced spacing for more information-dense design
+12. **Added Quick Stats** panel showing real-time metrics
+13. **Enhanced QuickActions** bar with search and action buttons
+14. **Refined color palette**:
    - Primary blue darkened to L=36% (light) / L=40% (dark) for better contrast
    - Info color changed to distinct teal/cyan (hue 196) to differentiate from primary blue
    - 19 lightness units separation between primary and info for clear visual distinction
