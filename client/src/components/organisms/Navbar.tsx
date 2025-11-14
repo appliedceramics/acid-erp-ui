@@ -1625,21 +1625,29 @@ export default function Navbar() {
                   <p>Help Desk</p>
                 </TooltipContent>
               </Tooltip>
-              <Button 
-                variant={systemDateActive ? "destructive" : "outline"}
-                size="sm"
-                onClick={() => setSystemDateActive(!systemDateActive)}
-                className={`toggle-elevate border-2 ${systemDateActive ? 'toggle-elevated border-destructive' : 'border-muted-foreground/30 hover:text-foreground'}`}
-                data-testid="button-system-date"
-              >
-                <div className="relative h-4 w-4 mr-1.5">
-                  <Calendar className={`h-4 w-4 ${systemDateActive ? 'text-destructive-foreground' : 'text-muted-foreground'}`} />
-                  <span className="absolute -right-1 -bottom-1 bg-background dark:bg-card rounded-full p-0.5 border border-border">
-                    <Settings className={`h-2.5 w-2.5 ${systemDateActive ? 'text-warning-foreground' : 'text-warning'}`} />
-                  </span>
-                </div>
-                System Date
-              </Button>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button 
+                    variant={systemDateActive ? "destructive" : "ghost"}
+                    size="icon"
+                    onClick={() => setSystemDateActive(!systemDateActive)}
+                    className={`${systemDateActive ? '' : 'btn-feature'}`}
+                    data-testid="button-system-date"
+                    aria-label={`Change System Date - Currently Set as: ${formatSystemDate(currentSystemDate)}`}
+                    aria-pressed={systemDateActive}
+                  >
+                    <div className="relative h-4 w-4">
+                      <Calendar className={`h-4 w-4 ${systemDateActive ? 'text-destructive-foreground' : ''}`} />
+                      <span className="absolute -right-1 -bottom-1 bg-background dark:bg-card rounded-full p-0.5 border border-border">
+                        <Settings className={`h-2.5 w-2.5 ${systemDateActive ? 'text-warning-foreground' : 'text-warning'}`} />
+                      </span>
+                    </div>
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>Change System Date - Currently Set as: {formatSystemDate(currentSystemDate)}</p>
+                </TooltipContent>
+              </Tooltip>
             </div>
 
             <Avatar 
