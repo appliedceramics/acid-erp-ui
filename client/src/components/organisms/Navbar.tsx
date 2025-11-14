@@ -80,8 +80,8 @@ export default function Navbar() {
             />
             
             {/* Resources Dropdown Menu */}
-            <DropdownMenu>
-              <Tooltip>
+            <Tooltip>
+              <DropdownMenu>
                 <TooltipTrigger asChild>
                   <DropdownMenuTrigger asChild>
                     <Button
@@ -95,10 +95,6 @@ export default function Navbar() {
                     </Button>
                   </DropdownMenuTrigger>
                 </TooltipTrigger>
-                <TooltipContent>
-                  <p>Resources</p>
-                </TooltipContent>
-              </Tooltip>
               <DropdownMenuContent 
                 align="start" 
                 sideOffset={12}
@@ -198,7 +194,11 @@ export default function Navbar() {
                   </DropdownMenuItem>
                 </div>
               </DropdownMenuContent>
-            </DropdownMenu>
+              </DropdownMenu>
+              <TooltipContent>
+                <p>Resources</p>
+              </TooltipContent>
+            </Tooltip>
             <div className="hidden md:flex items-center gap-1">
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -209,7 +209,7 @@ export default function Navbar() {
                     asChild
                     data-testid="button-back-to-dashboard"
                   >
-                    <Link href="/">
+                    <Link href="/" aria-label="Dashboard">
                       <Home className="h-4 w-4" />
                     </Link>
                   </Button>
