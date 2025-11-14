@@ -703,22 +703,299 @@ export default function Navbar() {
                     Business
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="start" className="w-48">
-                  <DropdownMenuItem data-testid="submenu-business-catalogs">
-                    Catalogs
-                  </DropdownMenuItem>
-                  <DropdownMenuItem data-testid="submenu-business-hr">
-                    Human Resources
-                  </DropdownMenuItem>
-                  <DropdownMenuItem data-testid="submenu-business-sales">
-                    Sales
-                  </DropdownMenuItem>
-                  <DropdownMenuItem data-testid="submenu-business-purchasing">
-                    Purchasing
-                  </DropdownMenuItem>
-                  <DropdownMenuItem data-testid="submenu-business-pisak">
-                    PISAK
-                  </DropdownMenuItem>
+                <DropdownMenuContent align="start" className="w-56">
+                  {/* Catalogs Submenu */}
+                  <DropdownMenuSub>
+                    <DropdownMenuSubTrigger data-testid="submenu-business-catalogs">
+                      Catalogs
+                    </DropdownMenuSubTrigger>
+                    <DropdownMenuSubContent className="w-64">
+                      <DropdownMenuItem data-testid="submenu-catalogs-customers">
+                        Customers
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-catalogs-inventory-items">
+                        Inventory Items
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-catalogs-incomplete-items">
+                        Incomplete Items
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-catalogs-tools-inventory">
+                        Tools Inventory
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-catalogs-assemblies-kits">
+                        Assemblies & Kits
+                      </DropdownMenuItem>
+                      
+                      {/* Part Reservation Nested Submenu */}
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger data-testid="submenu-catalogs-part-reservation">
+                          Part Reservation
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent className="w-48">
+                          <DropdownMenuItem data-testid="submenu-part-reservation-new">
+                            Reserve New P/N
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-part-reservation-reserved">
+                            Reserved Parts
+                          </DropdownMenuItem>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
+                      
+                      {/* Inventory Adjustments Nested Submenu */}
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger data-testid="submenu-catalogs-inventory-adjustments">
+                          Inventory Adjustments
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent className="w-48">
+                          <DropdownMenuItem data-testid="submenu-inventory-adj-receipt">
+                            Receipt
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-inventory-adj-issue">
+                            Issue
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-inventory-adj-cost">
+                            Cost
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-inventory-adj-physical">
+                            Physical
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-inventory-adj-inc-inv">
+                            Inc. Inv.
+                          </DropdownMenuItem>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
+                      
+                      <DropdownMenuItem data-testid="submenu-catalogs-reserved-items">
+                        Reserved Items
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-catalogs-property-items">
+                        Property Items
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-catalogs-account-numbers">
+                        Account Numbers
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-catalogs-vendors">
+                        Vendors
+                      </DropdownMenuItem>
+                      
+                      {/* KPD Nested Submenu */}
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger data-testid="submenu-catalogs-kpd">
+                          KPD
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent className="w-48">
+                          <DropdownMenuItem data-testid="submenu-kpd-groups">
+                            KPD Groups
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-kpd-codes">
+                            KPD Codes
+                          </DropdownMenuItem>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
+                      
+                      {/* Remote Server Nested Submenu */}
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger data-testid="submenu-catalogs-remote-server">
+                          Remote Server: ACID-US 4.0
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent className="w-56">
+                          <DropdownMenuItem data-testid="submenu-remote-copy-customer">
+                            Copy Customer
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-remote-copy-item">
+                            Copy Item
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-remote-submit-order">
+                            Submit Electronic Order
+                          </DropdownMenuItem>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
+                    </DropdownMenuSubContent>
+                  </DropdownMenuSub>
+                  
+                  {/* Human Resources Submenu */}
+                  <DropdownMenuSub>
+                    <DropdownMenuSubTrigger data-testid="submenu-business-hr">
+                      Human Resources (HR)
+                    </DropdownMenuSubTrigger>
+                    <DropdownMenuSubContent className="w-48">
+                      <DropdownMenuItem data-testid="submenu-hr-employees">
+                        Employees
+                      </DropdownMenuItem>
+                    </DropdownMenuSubContent>
+                  </DropdownMenuSub>
+                  
+                  {/* Sales Submenu */}
+                  <DropdownMenuSub>
+                    <DropdownMenuSubTrigger data-testid="submenu-business-sales">
+                      Sales
+                    </DropdownMenuSubTrigger>
+                    <DropdownMenuSubContent className="w-64">
+                      <DropdownMenuItem data-testid="submenu-sales-new-order-allocation">
+                        New Order Allocation
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-sales-part-lookup">
+                        Part Lookup
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-sales-customer-rfq">
+                        Customer RFQ's
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-sales-customers-drawings">
+                        Customers Drawings
+                      </DropdownMenuItem>
+                      
+                      {/* Quotations Nested Submenu */}
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger data-testid="submenu-sales-quotations">
+                          Quotations
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent className="w-64">
+                          <DropdownMenuItem data-testid="submenu-quotations-enter">
+                            Enter Quotation
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-quotations-from-txt">
+                            Create Quotation from TXT file
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-quotations-list">
+                            Quotations
+                          </DropdownMenuItem>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
+                      
+                      {/* Enter Sales Order Nested Submenu */}
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger data-testid="submenu-sales-enter-order">
+                          Enter Sales Order
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent className="w-48">
+                          <DropdownMenuItem data-testid="submenu-sales-order-so">
+                            SO
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-sales-order-return">
+                            Return
+                          </DropdownMenuItem>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
+                      
+                      {/* Change/Void Sales Orders Nested Submenu */}
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger data-testid="submenu-sales-change-void">
+                          Change/Void Sales Orders
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent className="w-48">
+                          <DropdownMenuItem data-testid="submenu-sales-change-list">
+                            List
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-sales-change-by-so">
+                            By SO
+                          </DropdownMenuItem>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
+                      
+                      {/* Enter Shipments Nested Submenu */}
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger data-testid="submenu-sales-shipments">
+                          Enter Shipments
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent className="w-48">
+                          <DropdownMenuItem data-testid="submenu-shipments-list">
+                            List
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-shipments-by-so">
+                            By SO
+                          </DropdownMenuItem>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
+                      
+                      {/* Samples Nested Submenu */}
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger data-testid="submenu-sales-samples">
+                          Samples
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent className="w-56">
+                          <DropdownMenuItem data-testid="submenu-samples-order-form">
+                            Order Form
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-samples-waiting-zone">
+                            Samples Waiting Zone
+                          </DropdownMenuItem>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
+                      
+                      {/* Electronic Orders Nested Submenu */}
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger data-testid="submenu-sales-electronic-orders">
+                          Electronic Orders
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent className="w-48">
+                          <DropdownMenuItem data-testid="submenu-eo-create">
+                            Create New EO
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-eo-list">
+                            EO List
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-eo-ezone">
+                            eZone
+                          </DropdownMenuItem>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
+                      
+                      <DropdownMenuItem data-testid="submenu-sales-in-replenish">
+                        IN Replenish Orders
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-sales-ou-replenish">
+                        OU Replenish Orders
+                      </DropdownMenuItem>
+                    </DropdownMenuSubContent>
+                  </DropdownMenuSub>
+                  
+                  {/* Purchasing Submenu */}
+                  <DropdownMenuSub>
+                    <DropdownMenuSubTrigger data-testid="submenu-business-purchasing">
+                      Purchasing
+                    </DropdownMenuSubTrigger>
+                    <DropdownMenuSubContent className="w-64">
+                      {/* Enter Purchase Order Nested Submenu */}
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger data-testid="submenu-purchasing-enter-po">
+                          Enter Purchase Order
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent className="w-48">
+                          <DropdownMenuItem data-testid="submenu-po-po">
+                            PO
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-po-return">
+                            Return
+                          </DropdownMenuItem>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
+                      
+                      <DropdownMenuItem data-testid="submenu-purchasing-change-void">
+                        Change/Void Purchase Orders
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-purchasing-receiving">
+                        Receiving
+                      </DropdownMenuItem>
+                    </DropdownMenuSubContent>
+                  </DropdownMenuSub>
+                  
+                  {/* PISAK Submenu */}
+                  <DropdownMenuSub>
+                    <DropdownMenuSubTrigger data-testid="submenu-business-pisak">
+                      PISAK
+                    </DropdownMenuSubTrigger>
+                    <DropdownMenuSubContent className="w-48">
+                      <DropdownMenuItem data-testid="submenu-pisak-tenant">
+                        Tenant Manager
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-pisak-floors">
+                        Floors Manager
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-pisak-spaces">
+                        Spaces Manager
+                      </DropdownMenuItem>
+                    </DropdownMenuSubContent>
+                  </DropdownMenuSub>
                 </DropdownMenuContent>
               </DropdownMenu>
 

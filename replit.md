@@ -127,12 +127,50 @@ server/
 └── storage.ts
 ```
 
-## Recent Changes (November 13, 2025)
+## Recent Changes (November 14, 2025)
 
-1. **Eliminated horizontal scrolling** - Tasks now display in responsive grid
-2. **Added collapsible functionality** to all main sections (Tasks, Alerts, News)
-3. **Created Shortcuts/Favorites** component for quick access management
-4. **Redesigned Navbar** with:
+### Navigation Menu Implementation
+
+1. **Completed Reporting Navigation Menu** (Nov 13-14):
+   - General (Delivery Logs, Receiving Logs)
+   - Sales (7 nested submenus)
+   - Purchasing (Receipts, Open Orders)
+   - Accounting:
+     - Accounts Payables (Status Reports, Aged Payables with 4-level nesting)
+     - Accounts Receivables (Invoice Reports, Cash Receipts, Open Receivables Aging, A/R Journal)
+     - **General Ledger** (14 items including Trial Balance, Income Statement, Balance Sheet, Cash Flow)
+   - Production (11 performance and traveler reports)
+
+2. **Completed Business Navigation Menu** (Nov 14):
+   - **Catalogs** (comprehensive):
+     - Direct items: Customers, Inventory Items, Incomplete Items, Tools Inventory, Assemblies & Kits
+     - Part Reservation (Reserve New P/N, Reserved Parts)
+     - Inventory Adjustments (Receipt, Issue, Cost, Physical, Inc. Inv.)
+     - Reserved Items, Property Items, Account Numbers, Vendors
+     - KPD (Groups, Codes)
+     - Remote Server: ACID-US 4.0 (Copy Customer, Copy Item, Submit Electronic Order)
+   - **Human Resources (HR)**: Employees
+   - **Sales** (full workflow):
+     - New Order Allocation, Part Lookup, Customer RFQ's, Customers Drawings
+     - Quotations (Enter, Create from TXT, List)
+     - Enter Sales Order (SO, Return)
+     - Change/Void Sales Orders (List, By SO)
+     - Enter Shipments (List, By SO)
+     - Samples (Order Form, Waiting Zone)
+     - Electronic Orders (Create EO, EO List, eZone)
+     - IN/OU Replenish Orders
+   - **Purchasing**:
+     - Enter Purchase Order (PO, Return)
+     - Change/Void Purchase Orders
+     - Receiving
+   - **PISAK**: Tenant Manager, Floors Manager, Spaces Manager
+
+### Dashboard Features (Nov 13)
+
+3. **Eliminated horizontal scrolling** - Tasks now display in responsive grid
+4. **Added collapsible functionality** to all main sections (Tasks, Alerts, News)
+5. **Created Shortcuts/Favorites** component for quick access management
+6. **Redesigned Navbar** with:
    - Lighter background (uses card background)
    - **Premium ACID Logo Dropdown Menu** featuring:
      - Wider layout (w-72) with gradient background and primary border accent
@@ -149,10 +187,10 @@ server/
    - Search menu with dropdown
    - Company directory, Help Desk, Change Date buttons
    - Responsive mobile menu
-5. **Tightened layout** - Reduced spacing for more information-dense design
-6. **Added Quick Stats** panel showing real-time metrics
-7. **Enhanced QuickActions** bar with search and action buttons
-8. **Refined color palette**:
+7. **Tightened layout** - Reduced spacing for more information-dense design
+8. **Added Quick Stats** panel showing real-time metrics
+9. **Enhanced QuickActions** bar with search and action buttons
+10. **Refined color palette**:
    - Primary blue darkened to L=36% (light) / L=40% (dark) for better contrast
    - Info color changed to distinct teal/cyan (hue 196) to differentiate from primary blue
    - 19 lightness units separation between primary and info for clear visual distinction
