@@ -1150,9 +1150,122 @@ export default function Navbar() {
                     </DropdownMenuSubContent>
                   </DropdownMenuSub>
                   
-                  <DropdownMenuItem data-testid="submenu-production-manufacturing">
-                    Manufacturing
-                  </DropdownMenuItem>
+                  {/* Manufacturing Submenu */}
+                  <DropdownMenuSub>
+                    <DropdownMenuSubTrigger data-testid="submenu-production-manufacturing">
+                      Manufacturing
+                    </DropdownMenuSubTrigger>
+                    <DropdownMenuSubContent className="w-72">
+                      <DropdownMenuItem data-testid="submenu-mfg-drawings-manager">
+                        Drawings Manager
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-mfg-pending-sales">
+                        Pending Sales Orders
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-mfg-redline-tracker">
+                        Redline Tracker
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-mfg-print-center">
+                        Print Center
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-mfg-quick-glance">
+                        Quick Glance
+                      </DropdownMenuItem>
+                      
+                      {/* Travelers Nested Submenu */}
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger data-testid="submenu-mfg-travelers">
+                          Travelers
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent className="w-72">
+                          <DropdownMenuItem data-testid="submenu-travelers-copy">
+                            Copy Traveler
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-travelers-part-manager">
+                            Part Travelers Manager
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-travelers-assembly-kits">
+                            Assembly and Kits Traveler Manager
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-travelers-planner-rts">
+                            Planner RTS
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-travelers-realtime-status">
+                            Real time status
+                          </DropdownMenuItem>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
+                      
+                      <DropdownMenuItem data-testid="submenu-mfg-scrap-zone">
+                        Scrap Zone
+                      </DropdownMenuItem>
+                      
+                      {/* Production Admin Nested Submenu */}
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger data-testid="submenu-mfg-production-admin">
+                          Production Admin
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent className="w-56">
+                          <DropdownMenuItem data-testid="submenu-admin-yield-adjustors">
+                            Yield Adjustors
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-admin-stations">
+                            Stations
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-admin-parts-lot">
+                            Parts Lot Manager
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-admin-close-orders">
+                            Close Old Orders
+                          </DropdownMenuItem>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
+                      
+                      {/* Tool Crib Nested Submenu */}
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger data-testid="submenu-mfg-tool-crib">
+                          Tool Crib
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent className="w-48">
+                          <DropdownMenuItem data-testid="submenu-tool-crib-admin">
+                            Admin
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-tool-crib-tools">
+                            Tools
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-tool-crib-cards">
+                            Tool Cards
+                          </DropdownMenuItem>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
+                      
+                      {/* A/K Composition Nested Submenu */}
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger data-testid="submenu-mfg-ak-composition">
+                          A/K Composition
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent className="w-60">
+                          <DropdownMenuItem data-testid="submenu-ak-composition">
+                            A/K Composition
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-ak-composition-log">
+                            A/K Composition Log
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-ak-decomposition">
+                            A/K DeComposition
+                          </DropdownMenuItem>
+                          <DropdownMenuItem data-testid="submenu-ak-decomposition-log">
+                            A/K DeComposition Log
+                          </DropdownMenuItem>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
+                      
+                      <DropdownMenuItem data-testid="submenu-mfg-kiln-runner">
+                        Kiln Runner
+                      </DropdownMenuItem>
+                    </DropdownMenuSubContent>
+                  </DropdownMenuSub>
+                  
                   <DropdownMenuItem data-testid="submenu-production-shipping">
                     Shipping
                   </DropdownMenuItem>
