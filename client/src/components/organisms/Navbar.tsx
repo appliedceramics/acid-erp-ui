@@ -37,6 +37,9 @@ import {
   DropdownMenuTrigger,
   DropdownMenuLabel,
   DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubTrigger,
+  DropdownMenuSubContent,
 } from "@/components/ui/dropdown-menu";
 
 const languages = [
@@ -204,10 +207,58 @@ export default function Navbar() {
                     Reporting
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="start" className="w-48">
-                  <DropdownMenuItem data-testid="submenu-reporting-general">
-                    General
-                  </DropdownMenuItem>
+                <DropdownMenuContent align="start" className="w-64">
+                  {/* General Ledger Submenu */}
+                  <DropdownMenuSub>
+                    <DropdownMenuSubTrigger data-testid="submenu-reporting-general">
+                      General Ledger
+                    </DropdownMenuSubTrigger>
+                    <DropdownMenuSubContent className="w-72">
+                      <DropdownMenuItem data-testid="submenu-general-journal">
+                        General Journal
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-inventory-adjustment">
+                        Inventory Adjustment Journal
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-trial-balance">
+                        General Ledger Trial Balance
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-general-ledger">
+                        General Ledger
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-account-types">
+                        Account Types List
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-chart-accounts">
+                        Chart of Accounts
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-income-statement">
+                        Income Statement
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-full-income-statement">
+                        Full Income Statement (12 months)
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-balance-sheet">
+                        Balance Sheet
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-cash-disbursement">
+                        Cash Disbursement Journal
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-cash-flow">
+                        Cash Flow Statement
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-discrepancies">
+                        Discrepancies Check
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-checks-processing">
+                        Check's Processing
+                      </DropdownMenuItem>
+                      <DropdownMenuItem data-testid="submenu-customs">
+                        Customs
+                      </DropdownMenuItem>
+                    </DropdownMenuSubContent>
+                  </DropdownMenuSub>
+                  
                   <DropdownMenuItem data-testid="submenu-reporting-sales">
                     Sales
                   </DropdownMenuItem>
