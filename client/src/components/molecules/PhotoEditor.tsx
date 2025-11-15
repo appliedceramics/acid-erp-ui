@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback } from "react";
+import { useState, useRef, useCallback, useEffect } from "react";
 import { Dialog, DialogContent, DialogFooter } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
@@ -53,46 +53,102 @@ export default function PhotoEditor({ open, onOpenChange, imageUrl, onSave }: Ph
 
   const handleSave = () => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    const container = containerRef.current;
+    if (!canvas || !container) return;
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    // Set canvas size for circular crop
-    const size = 300;
-    canvas.width = size;
-    canvas.height = size;
-
-    // Create circular clipping path
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
-    ctx.closePath();
-    ctx.clip();
-
-    // Draw the image with transformations
     const img = new Image();
-    img.src = imageUrl;
+    
+    // Register handlers BEFORE setting src to handle cached images
     img.onload = () => {
-      ctx.translate(size / 2, size / 2);
-      ctx.rotate((rotation * Math.PI) / 180);
-      ctx.scale(zoom / 100, zoom / 100);
-      ctx.translate(-size / 2 + position.x, -size / 2 + position.y);
-      ctx.drawImage(img, 0, 0, size, size);
+      // Set canvas size for circular crop (high resolution for quality)
+      const canvasSize = 400;
+      canvas.width = canvasSize;
+      canvas.height = canvasSize;
+
+      // Clear canvas
+      ctx.clearRect(0, 0, canvasSize, canvasSize);
+
+      // Create circular clipping path
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(canvasSize / 2, canvasSize / 2, canvasSize / 2, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.clip();
+
+      // Get preview container dimensions
+      const containerRect = container.getBoundingClientRect();
+      const previewSize = Math.min(containerRect.width, containerRect.height);
+
+      // Calculate base scale using object-contain semantics (same as preview)
+      // Clamp to 1.0 to prevent upscaling small images (they stay intrinsic size)
+      const baseScale = Math.min(
+        1.0,
+        previewSize / img.naturalWidth,
+        previewSize / img.naturalHeight
+      );
+
+      // Scale position from preview coordinates to canvas coordinates
+      const scaleRatio = canvasSize / previewSize;
+      const scaledPositionX = position.x * scaleRatio;
+      const scaledPositionY = position.y * scaleRatio;
+
+      // Calculate canvas scale factor
+      const canvasScale = (canvasSize / previewSize) * baseScale * (zoom / 100);
+
+      // Apply transformations in correct order to match preview:
+      // Canvas transforms work in reverse, so we apply in reverse order of CSS
+      // CSS: translate(position) → scale(zoom) → rotate(rotation)
+      // Canvas (reverse): rotate → scale → translate(position) → translate(center)
+      ctx.translate(canvasSize / 2, canvasSize / 2);  // 4. Center on canvas
+      ctx.translate(scaledPositionX, scaledPositionY); // 3. Apply user drag (in screen space)
+      ctx.rotate((rotation * Math.PI) / 180);          // 2. Rotate around dragged position
+      ctx.scale(canvasScale, canvasScale);             // 1. Scale
+      
+      // Draw image centered at origin
+      ctx.drawImage(
+        img,
+        -img.naturalWidth / 2,
+        -img.naturalHeight / 2,
+        img.naturalWidth,
+        img.naturalHeight
+      );
       ctx.restore();
 
       // Export as data URL
       const dataUrl = canvas.toDataURL("image/png");
       onSave(dataUrl);
       onOpenChange(false);
+      
+      // Reset editor state for next use
+      resetEditorState();
     };
+
+    img.onerror = () => {
+      console.error("Failed to load image for export");
+    };
+
+    img.src = imageUrl;
   };
 
-  const handleCancel = () => {
-    // Reset all values
+  const resetEditorState = () => {
     setZoom(100);
     setRotation(0);
     setPosition({ x: 0, y: 0 });
+  };
+
+  // Reset editor state when opening with a new image
+  useEffect(() => {
+    if (open && imageUrl) {
+      resetEditorState();
+    }
+  }, [open, imageUrl]);
+
+  const handleCancel = () => {
+    // Reset all values
+    resetEditorState();
     onOpenChange(false);
   };
 
