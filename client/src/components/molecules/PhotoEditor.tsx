@@ -68,20 +68,17 @@ export default function PhotoEditor({ open, onOpenChange, imageUrl, onSave }: Ph
       canvas.width = canvasSize;
       canvas.height = canvasSize;
 
-      // Clear canvas
-      ctx.clearRect(0, 0, canvasSize, canvasSize);
-
-      // Create circular clipping path
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(canvasSize / 2, canvasSize / 2, canvasSize / 2, 0, Math.PI * 2);
-      ctx.closePath();
-      ctx.clip();
+      // Clear canvas with white background
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvasSize, canvasSize);
 
       // Get preview container dimensions
       const containerRect = container.getBoundingClientRect();
       const previewSize = Math.min(containerRect.width, containerRect.height);
 
+      // Calculate the circle radius in the preview (80% of container)
+      const circleRadius = previewSize * 0.4; // 40% radius = 80% diameter
+      
       // Calculate base scale using object-contain semantics (same as preview)
       // Clamp to 1.0 to prevent upscaling small images (they stay intrinsic size)
       const baseScale = Math.min(
@@ -98,16 +95,16 @@ export default function PhotoEditor({ open, onOpenChange, imageUrl, onSave }: Ph
       // Calculate canvas scale factor
       const canvasScale = (canvasSize / previewSize) * baseScale * (zoom / 100);
 
+      // Save context
+      ctx.save();
+
       // Apply transformations in correct order to match preview:
-      // Canvas transforms work in reverse, so we apply in reverse order of CSS
-      // CSS: translate(position) → scale(zoom) → rotate(rotation)
-      // Canvas (reverse): rotate → scale → translate(position) → translate(center)
       ctx.translate(canvasSize / 2, canvasSize / 2);  // 4. Center on canvas
       ctx.translate(scaledPositionX, scaledPositionY); // 3. Apply user drag (in screen space)
       ctx.rotate((rotation * Math.PI) / 180);          // 2. Rotate around dragged position
       ctx.scale(canvasScale, canvasScale);             // 1. Scale
       
-      // Draw image centered at origin
+      // Draw image centered at origin (fills entire canvas)
       ctx.drawImage(
         img,
         -img.naturalWidth / 2,
