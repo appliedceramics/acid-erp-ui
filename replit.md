@@ -35,6 +35,7 @@ The project follows strict **Atomic Design** methodology:
 - **TaskCard**: Individual task display with status, dates, and actions
 - **AlertItem**: Alert notification component
 - **NewsItem**: News/tips display component
+- **PhotoEditor**: Advanced avatar photo editor with zoom, rotate, move, and circular crop
 
 ### Organisms
 - **Navbar**: Redesigned lighter header with:
@@ -100,7 +101,8 @@ client/src/
 │   ├── molecules/
 │   │   ├── TaskCard.tsx
 │   │   ├── AlertItem.tsx
-│   │   └── NewsItem.tsx
+│   │   ├── NewsItem.tsx
+│   │   └── PhotoEditor.tsx
 │   ├── organisms/
 │   │   ├── Navbar.tsx
 │   │   ├── QuickActions.tsx
@@ -108,7 +110,8 @@ client/src/
 │   │   ├── Shortcuts.tsx
 │   │   ├── TaskOverview.tsx
 │   │   ├── AlertsGrid.tsx
-│   │   └── NewsList.tsx
+│   │   ├── NewsList.tsx
+│   │   └── ProfileEditor.tsx
 │   └── examples/
 │       ├── QuickStats.tsx
 │       ├── QuickActions.tsx
@@ -218,19 +221,49 @@ server/
 10. **System Date Dual Access** (Nov 14):
    - Converted navbar System Date button to icon-only with btn-feature styling
    - Added System Date to Resources → Utilities dropdown menu (second item, after Help Desk)
+   - **Calendar Date Picker** (Nov 15):
+     - Opens calendar dialog when System Date button clicked (inactive state)
+     - User selects date → Confirm activates System Date (button turns red)
+     - Clicking active (red) button deactivates and **resets to today's date**
+   - **Reset-to-Today Behavior**: Deactivating System Date always returns to current real date
+   - **Dialog Accessibility**: Esc key and outside click dismiss calendar without activating
    - **Toggle Functionality**: Button turns red (destructive variant) when active, returns to btn-feature styling when inactive
    - **Dynamic Tooltip**: "Change System Date - Currently Set as: MM-DD-YYYY" format using Intl.DateTimeFormat
    - **State Synchronization**: Navbar and dropdown menu item share toggle state via useState hook
    - **Visual Indicators**: 
-     - Calendar icon + Settings badge overlay (badge color changes with state)
+     - Calendar icon only (Settings badge removed Nov 15)
      - Dropdown shows "Active" text indicator when toggled on
      - Full aria-label and aria-pressed accessibility support
    - **UX Pattern**: Follows same dual-access pattern as Help Desk for consistency
    
-11. **Tightened layout** - Reduced spacing for more information-dense design
-12. **Added Quick Stats** panel showing real-time metrics
-13. **Enhanced QuickActions** bar with search and action buttons
-14. **Refined color palette**:
+11. **Advanced Avatar Photo Editor** (Nov 15):
+   - Created `PhotoEditor` molecule component with professional editing capabilities
+   - **Features**:
+     - **Zoom**: Slider control (50-200%) with +/- buttons, real-time preview
+     - **Rotate**: Slider control (0-359°) with +/- buttons (15° increments), real-time rotation
+     - **Move/Position**: Drag image within frame to reposition crop area
+     - **Circular Crop**: Visual overlay shows final avatar crop area
+       - Dark semi-transparent mask outside circle (60% opacity)
+       - White dashed circle border for clarity
+     - **Tab Interface**: Switch between Zoom and Rotate modes
+   - **UX Flow**:
+     1. Click "Change Photo" in profile editor
+     2. Select photo from file picker
+     3. PhotoEditor dialog opens with selected image
+     4. User adjusts zoom, rotation, and position
+     5. Save applies circular crop and updates profile preview
+   - **Technical Implementation**:
+     - Canvas-based circular crop rendering
+     - Mouse drag handlers for repositioning
+     - Transform CSS for smooth zoom/rotate animations
+     - Data URL export for edited photo
+   - **Accessibility**: Full keyboard navigation, ARIA labels, tooltips on all controls
+   - Reference design from Microsoft-style avatar editor
+   
+12. **Tightened layout** - Reduced spacing for more information-dense design
+13. **Added Quick Stats** panel showing real-time metrics
+14. **Enhanced QuickActions** bar with search and action buttons
+15. **Refined color palette**:
    - Primary blue darkened to L=36% (light) / L=40% (dark) for better contrast
    - Info color changed to distinct teal/cyan (hue 196) to differentiate from primary blue
    - 19 lightness units separation between primary and info for clear visual distinction

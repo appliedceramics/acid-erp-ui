@@ -31,6 +31,7 @@ import {
 } from "@/components/ui/select";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { useToast } from "@/hooks/use-toast";
+import PhotoEditor from "@/components/molecules/PhotoEditor";
 import logoImage from "@assets/ACI_LOGO-400-png_1763027135425.png";
 import * as FlagIcons from 'country-flag-icons/react/3x2';
 
@@ -68,6 +69,8 @@ interface ProfileEditorProps {
 export default function ProfileEditor({ open, onOpenChange }: ProfileEditorProps) {
   const { toast } = useToast();
   const [imagePreview, setImagePreview] = useState<string>("");
+  const [photoEditorOpen, setPhotoEditorOpen] = useState(false);
+  const [uploadedImageUrl, setUploadedImageUrl] = useState<string>("");
 
   const { data: profile } = useQuery<UserProfile | null>({
     queryKey: ["/api/user-profile"],
@@ -136,11 +139,16 @@ export default function ProfileEditor({ open, onOpenChange }: ProfileEditorProps
       const reader = new FileReader();
       reader.onloadend = () => {
         const result = reader.result as string;
-        setImagePreview(result);
-        form.setValue("profileImage", result);
+        setUploadedImageUrl(result);
+        setPhotoEditorOpen(true);
       };
       reader.readAsDataURL(file);
     }
+  };
+
+  const handlePhotoEditorSave = (editedImageData: string) => {
+    setImagePreview(editedImageData);
+    form.setValue("profileImage", editedImageData);
   };
 
   const selectedCountry = countries.find(
@@ -178,7 +186,7 @@ export default function ProfileEditor({ open, onOpenChange }: ProfileEditorProps
                         onClick={() => document.getElementById("profile-image-input")?.click()}
                         data-testid="button-upload-image"
                       >
-                        Upload Photo
+                        Change Photo
                       </Button>
                     </FormLabel>
                     <FormControl>
@@ -390,6 +398,16 @@ export default function ProfileEditor({ open, onOpenChange }: ProfileEditorProps
           </form>
         </Form>
       </DialogContent>
+
+      {/* Photo Editor Modal */}
+      {uploadedImageUrl && (
+        <PhotoEditor
+          open={photoEditorOpen}
+          onOpenChange={setPhotoEditorOpen}
+          imageUrl={uploadedImageUrl}
+          onSave={handlePhotoEditorSave}
+        />
+      )}
     </Dialog>
   );
 }
